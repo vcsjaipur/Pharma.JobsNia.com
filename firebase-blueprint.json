@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile synced to Google Cloud Firestore (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "accountType": { "type": "string", "enum": ["candidate", "employer"] },
+        "qualification": { "type": "string", "maxLength": 80 },
+        "domain": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "accountType", "createdAt", "updatedAt"]
+    },
+    "VerifiedJob": {
+      "title": "VerifiedJob",
+      "description": "Corporate pharmaceutical job listing stored in Firestore (publicly readable non-PII listing when Active).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "companyType": { "type": "string", "enum": ["Leading MNC Pharma Company", "Leading Indian Pharma Company"] },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "regionGroup": { "type": "string", "enum": ["Jaipur", "Pan India"] },
+        "experience": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "experienceBucket": { "type": "string", "maxLength": 30 },
+        "isFresher": { "type": "boolean" },
+        "salary": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "salaryBucket": { "type": "string", "maxLength": 40 },
+        "jobType": { "type": "string", "maxLength": 60 },
+        "education": { "type": "string", "maxLength": 120 },
+        "educationGroup": { "type": "string", "maxLength": 40 },
+        "designationLevel": { "type": "string", "maxLength": 60 },
+        "skills": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 60 } },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "responsibilities": { "type": "array", "maxItems": 15, "items": { "type": "string", "maxLength": 400 } },
+        "requirements": { "type": "array", "maxItems": 15, "items": { "type": "string", "maxLength": 400 } },
+        "vacancies": { "type": "string", "maxLength": 20 },
+        "postedLabel": { "type": "string", "maxLength": 60 },
+        "verified": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Active", "Pending", "Paused", "Closed", "Cancelled"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "domain", "companyType", "location", "experience", "salary", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate portal job application stored in VCS Resume Bank cloud collection.",
+      "type": "object",
+      "properties": {
+        "candidateUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "salary": { "type": "string", "maxLength": 60 },
+        "candidateName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Applied", "Viewed", "Shortlisted", "Interview Scheduled", "Selected", "Withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["candidateUid", "jobId", "jobCode", "jobTitle", "domain", "candidateName", "status", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "Candidate bookmarked verified pharma job.",
+      "type": "object",
+      "properties": {
+        "candidateUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["candidateUid", "jobId", "jobTitle", "domain", "createdAt"]
+    },
+    "EmployerPayment": {
+      "title": "EmployerPayment",
+      "description": "Employer billing plan request tracked for Admin approval.",
+      "type": "object",
+      "properties": {
+        "employerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "planName": { "type": "string", "enum": ["Starter Verified Post", "Growth Hiring Pack", "Enterprise Resume Bank"] },
+        "amountInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending Verification", "Paid", "Rejected", "Refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerUid", "employerName", "planName", "amountInr", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator lookup document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "CandidateSubmission": {
+      "title": "CandidateSubmission",
+      "description": "Candidate application form and resume metadata reviewed in external Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "mobile": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "qualification": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "experience": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "currentCtc": { "type": "string", "maxLength": 60 },
+        "noticePeriod": { "type": "string", "maxLength": 60 },
+        "jobCode": { "type": "string", "maxLength": 40 },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "resumeFileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "coverNote": { "type": "string", "maxLength": 1500 },
+        "reviewStatus": { "type": "string", "enum": ["Pending", "Approved", "Needs Correction", "Rejected"] },
+        "adminComment": { "type": "string", "maxLength": 1500 },
+        "reviewedBy": { "type": "string", "maxLength": 180 },
+        "reviewedAtLabel": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "mobile", "city", "qualification", "domain", "experience", "jobTitle", "resumeFileName", "reviewStatus", "adminComment", "createdAt", "updatedAt"]
+    },
+    "EmployerRequirement": {
+      "title": "EmployerRequirement",
+      "description": "Employer job and manpower requirement form reviewed in external Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "companyType": { "type": "string", "enum": ["Leading MNC Pharma Company", "Leading Indian Pharma Company"] },
+        "contactPerson": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "mobile": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "experience": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "salary": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "vacancies": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "qualification": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "jobType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "jobDescription": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "reviewStatus": { "type": "string", "enum": ["Pending", "Approved", "Needs Correction", "Rejected"] },
+        "adminComment": { "type": "string", "maxLength": 1500 },
+        "reviewedBy": { "type": "string", "maxLength": 180 },
+        "reviewedAtLabel": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "companyType", "contactPerson", "email", "mobile", "jobTitle", "domain", "location", "experience", "salary", "vacancies", "qualification", "jobType", "jobDescription", "reviewStatus", "adminComment", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private candidate/employer profile documents restricted to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin lookup table; read by owner/admin only, client writes blocked."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/VerifiedJob" },
+      "description": "Verified corporate pharma job postings; publicly readable when Active, managed by owner/admin."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Portal applications submitted to VCS Resume Bank; restricted to candidate owner or admin."
+    },
+    "/savedJobs/{savedJobId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Candidate saved/bookmarked pharma jobs; restricted strictly to owner."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/EmployerPayment" },
+      "description": "Employer billing and plan requests; restricted to employer owner or admin."
+    },
+    "/candidateSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/CandidateSubmission" },
+      "description": "Candidate application forms and resume metadata for external Admin review, approval, and comments."
+    },
+    "/employerRequirements/{reqId}": {
+      "schema": { "$ref": "#/entities/EmployerRequirement" },
+      "description": "Employer job and manpower requirement forms for external Admin review, approval, and comments."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Robots.txt for Vardhman Consultancy Services
+# Website: http://www.vardhmanconsultancy.com
+# Email: Info@vardhmanconsultancy.com
+# Call: 9462789111
+# Address: Vaishali Nagar, Jaipur, Rajasthan, India
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard/
+
+Sitemap: http://www.vardhmanconsultancy.com/sitemap.xml
