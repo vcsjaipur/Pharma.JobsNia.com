@@ -896,31 +896,6 @@ export default function App() {
     pushRoute('home');
   };
 
-  const handleLoadDemoVerifiedCandidate = () => {
-    const existing = accounts.find((acc) => acc.id === 'demo_verified_candidate');
-    const demoAccount = existing ?? createDemoSeedCandidate();
-    if (!existing) setAccounts((prev) => [...prev, demoAccount]);
-    setActiveEmployerId(null);
-    setActiveAccountId(demoAccount.id);
-    setRedirectNotice(null);
-    if (pendingJob) {
-      performOneClickApply(demoAccount, pendingJob);
-      setPendingJob(null);
-      pushRoute('seeker-dashboard');
-    } else {
-      pushRoute('seeker-dashboard');
-    }
-  };
-
-  const handleLoadDemoVerifiedEmployer = () => {
-    const existing = employers.find((e) => e.id === 'demo_verified_employer');
-    const demoEmp = existing ?? createDemoSeedEmployer();
-    if (!existing) setEmployers((prev) => [...prev, demoEmp]);
-    setActiveAccountId(null);
-    setActiveEmployerId(demoEmp.id);
-    pushRoute('employer-dashboard');
-  };
-
   const handleNavigateEmployerPortal = () => {
     if (currentEmployer && currentEmployer.isVerifiedEmployer) {
       pushRoute('employer-dashboard');
@@ -1699,7 +1674,6 @@ export default function App() {
               }
             }}
             onProceedToApplication={() => pushRoute('application')}
-            onLoadDemoVerifiedCandidate={handleLoadDemoVerifiedCandidate}
             onBackHome={() => pushRoute('home')}
           />
         )}
@@ -1778,7 +1752,6 @@ export default function App() {
               setActiveEmployerId(emp.id);
               if (emp.isVerifiedEmployer) pushRoute('employer-dashboard');
             }}
-            onLoadDemoEmployer={handleLoadDemoVerifiedEmployer}
             onBackHome={() => pushRoute('home')}
           />
         )}

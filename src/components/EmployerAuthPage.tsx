@@ -20,7 +20,6 @@ interface EmployerAuthPageProps {
   onCreateEmployer: (emp: EmployerAccount) => void;
   onUpdateEmployer: (emp: EmployerAccount) => void;
   onLoginSuccess: (emp: EmployerAccount) => void;
-  onLoadDemoEmployer: () => void;
   onBackHome: () => void;
 }
 
@@ -36,7 +35,6 @@ export function EmployerAuthPage({
   onCreateEmployer,
   onUpdateEmployer,
   onLoginSuccess,
-  onLoadDemoEmployer,
   onBackHome,
 }: EmployerAuthPageProps) {
   const initialStep: 'register' | 'login' | 'verify' | 'company' | 'pending' = !currentEmployer
@@ -118,7 +116,7 @@ export function EmployerAuthPage({
       (emp) => emp.email.toLowerCase() === id || (digits.length === 10 && emp.mobile === digits)
     );
     if (!found || found.passwordHash !== hashPasswordLocal(loginPass)) {
-      setError('Invalid employer credentials. Please try again or use Demo Verified Employer.');
+      setError('Invalid employer credentials. Please try again.');
       return;
     }
     onLoginSuccess(found);
@@ -258,15 +256,6 @@ export function EmployerAuthPage({
                 >
                   Create Employer Account
                 </button>
-                <div className="pt-3 border-t border-[#E6ECF2] text-center">
-                  <button
-                    type="button"
-                    onClick={onLoadDemoEmployer}
-                    className="text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer"
-                  >
-                    Try Demo Verified Employer Dashboard
-                  </button>
-                </div>
               </form>
             )}
 
@@ -287,15 +276,6 @@ export function EmployerAuthPage({
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <span>Login to Employer Dashboard</span>
                 </button>
-                <div className="pt-3 border-t border-[#E6ECF2] text-center">
-                  <button
-                    type="button"
-                    onClick={onLoadDemoEmployer}
-                    className="text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer"
-                  >
-                    Try Demo Verified Employer Dashboard
-                  </button>
-                </div>
               </form>
             )}
 

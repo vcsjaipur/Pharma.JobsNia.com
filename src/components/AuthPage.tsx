@@ -30,7 +30,6 @@ interface AuthPageProps {
   onUpdateAccount: (account: CandidateAccount) => void;
   onLoginSuccess: (account: CandidateAccount) => void;
   onProceedToApplication: () => void;
-  onLoadDemoVerifiedCandidate: () => void;
   onBackHome: () => void;
 }
 
@@ -47,7 +46,6 @@ export function AuthPage({
   onUpdateAccount,
   onLoginSuccess,
   onProceedToApplication,
-  onLoadDemoVerifiedCandidate,
   onBackHome,
 }: AuthPageProps) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
@@ -478,19 +476,6 @@ export function AuthPage({
                 >
                   Create Verified Profile
                 </button>
-
-                <div className="pt-4 mt-4 border-t border-[#E6ECF2] text-center space-y-2">
-                  <p className="text-[12px] text-slate-500">
-                    Want to explore One-Click Apply right away?
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onLoadDemoVerifiedCandidate}
-                    className="text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer"
-                  >
-                    Load Demo Pre-Filled Verified Candidate
-                  </button>
-                </div>
               </form>
             )}
 
@@ -699,16 +684,6 @@ export function AuthPage({
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <span>Login to Verified Profile</span>
                 </button>
-
-                <div className="pt-4 mt-4 border-t border-[#E6ECF2] text-center">
-                  <button
-                    type="button"
-                    onClick={onLoadDemoVerifiedCandidate}
-                    className="text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer"
-                  >
-                    Try Demo Pre-Filled Verified Candidate
-                  </button>
-                </div>
               </form>
             )}
 

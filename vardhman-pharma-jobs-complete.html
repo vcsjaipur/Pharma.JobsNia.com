@@ -58423,7 +58423,7 @@ function formatFileSize(bytes) {
 // src/components/AuthPage.tsx
 var DEMO_MOBILE_OTP$1 = "246810";
 var DEMO_EMAIL_OTP$1 = "135790";
-function AuthPage({ initialMode, accounts, currentAccount, pendingJob, redirectNotice, onCreateAccount, onUpdateAccount, onLoginSuccess, onProceedToApplication, onLoadDemoVerifiedCandidate, onBackHome }) {
+function AuthPage({ initialMode, accounts, currentAccount, pendingJob, redirectNotice, onCreateAccount, onUpdateAccount, onLoginSuccess, onProceedToApplication, onBackHome }) {
 	const [mode, setMode] = import_react.useState(initialMode);
 	const [error, setError] = import_react.useState("");
 	const [infoMsg, setInfoMsg] = import_react.useState("");
@@ -58836,18 +58836,6 @@ function AuthPage({ initialMode, accounts, currentAccount, pendingJob, redirectN
 										type: "submit",
 										className: "w-full h-11 mt-2 rounded-xl bg-[#1D6FD8] text-white text-[14px] font-semibold hover:bg-[#1558B0] transition-colors cursor-pointer",
 										children: "Create Verified Profile"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "pt-4 mt-4 border-t border-[#E6ECF2] text-center space-y-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-[12px] text-slate-500",
-											children: "Want to explore One-Click Apply right away?"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: onLoadDemoVerifiedCandidate,
-											className: "text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer",
-											children: "Load Demo Pre-Filled Verified Candidate"
-										})]
 									})
 								]
 							}),
@@ -59087,15 +59075,6 @@ function AuthPage({ initialMode, accounts, currentAccount, pendingJob, redirectN
 											className: "h-4 w-4",
 											"aria-hidden": "true"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Login to Verified Profile" })]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "pt-4 mt-4 border-t border-[#E6ECF2] text-center",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: onLoadDemoVerifiedCandidate,
-											className: "text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer",
-											children: "Try Demo Pre-Filled Verified Candidate"
-										})
 									})
 								]
 							}),
@@ -63254,7 +63233,7 @@ function JobSeekerDashboard({ account, applications, savedIds, alerts, interview
 var DEMO_MOBILE_OTP = "246810";
 var DEMO_EMAIL_OTP = "135790";
 var inputCls$1 = "w-full h-11 px-3.5 rounded-xl border border-[#E6ECF2] bg-white text-[14px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#16A34A]/30 focus:border-[#16A34A]";
-function EmployerAuthPage({ employers, currentEmployer, onCreateEmployer, onUpdateEmployer, onLoginSuccess, onLoadDemoEmployer, onBackHome }) {
+function EmployerAuthPage({ employers, currentEmployer, onCreateEmployer, onUpdateEmployer, onLoginSuccess, onBackHome }) {
 	const initialStep = !currentEmployer ? "register" : !currentEmployer.mobileVerified || !currentEmployer.emailVerified ? "verify" : currentEmployer.profileStatus === "not_started" ? "company" : "pending";
 	const [step, setStep] = import_react.useState(initialStep);
 	const [error, setError] = import_react.useState("");
@@ -63315,7 +63294,7 @@ function EmployerAuthPage({ employers, currentEmployer, onCreateEmployer, onUpda
 		const digits = id.replace(/\D/g, "");
 		const found = employers.find((emp) => emp.email.toLowerCase() === id || digits.length === 10 && emp.mobile === digits);
 		if (!found || found.passwordHash !== hashPasswordLocal(loginPass)) {
-			setError("Invalid employer credentials. Please try again or use Demo Verified Employer.");
+			setError("Invalid employer credentials. Please try again.");
 			return;
 		}
 		onLoginSuccess(found);
@@ -63494,15 +63473,6 @@ function EmployerAuthPage({ employers, currentEmployer, onCreateEmployer, onUpda
 									type: "submit",
 									className: "w-full h-11 rounded-xl bg-[#16A34A] text-white text-[14px] font-semibold hover:bg-[#15803D] cursor-pointer",
 									children: "Create Employer Account"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "pt-3 border-t border-[#E6ECF2] text-center",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: onLoadDemoEmployer,
-										className: "text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer",
-										children: "Try Demo Verified Employer Dashboard"
-									})
 								})
 							]
 						}),
@@ -63538,15 +63508,6 @@ function EmployerAuthPage({ employers, currentEmployer, onCreateEmployer, onUpda
 										className: "h-4 w-4",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Login to Employer Dashboard" })]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "pt-3 border-t border-[#E6ECF2] text-center",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: onLoadDemoEmployer,
-										className: "text-[13px] font-semibold text-[#15803D] hover:underline cursor-pointer",
-										children: "Try Demo Verified Employer Dashboard"
-									})
 								})
 							]
 						}),
@@ -75371,27 +75332,6 @@ function App() {
 		setApplyToast(null);
 		pushRoute("home");
 	};
-	const handleLoadDemoVerifiedCandidate = () => {
-		const existing = accounts.find((acc) => acc.id === "demo_verified_candidate");
-		const demoAccount = existing ?? createDemoSeedCandidate();
-		if (!existing) setAccounts((prev) => [...prev, demoAccount]);
-		setActiveEmployerId(null);
-		setActiveAccountId(demoAccount.id);
-		setRedirectNotice(null);
-		if (pendingJob) {
-			performOneClickApply(demoAccount, pendingJob);
-			setPendingJob(null);
-			pushRoute("seeker-dashboard");
-		} else pushRoute("seeker-dashboard");
-	};
-	const handleLoadDemoVerifiedEmployer = () => {
-		const existing = employers.find((e) => e.id === "demo_verified_employer");
-		const demoEmp = existing ?? createDemoSeedEmployer();
-		if (!existing) setEmployers((prev) => [...prev, demoEmp]);
-		setActiveAccountId(null);
-		setActiveEmployerId(demoEmp.id);
-		pushRoute("employer-dashboard");
-	};
 	const handleNavigateEmployerPortal = () => {
 		if (currentEmployer && currentEmployer.isVerifiedEmployer) pushRoute("employer-dashboard");
 		else pushRoute("employer-auth");
@@ -76091,7 +76031,6 @@ function App() {
 							else pushRoute("seeker-dashboard");
 						},
 						onProceedToApplication: () => pushRoute("application"),
-						onLoadDemoVerifiedCandidate: handleLoadDemoVerifiedCandidate,
 						onBackHome: () => pushRoute("home")
 					}),
 					activePage === "application" && currentAccount && /* @__PURE__ */ import_jsx_runtime.jsx(ApplicationFormPage, {
@@ -76161,7 +76100,6 @@ function App() {
 							setActiveEmployerId(emp.id);
 							if (emp.isVerifiedEmployer) pushRoute("employer-dashboard");
 						},
-						onLoadDemoEmployer: handleLoadDemoVerifiedEmployer,
 						onBackHome: () => pushRoute("home")
 					}),
 					activePage === "employer-dashboard" && currentEmployer && /* @__PURE__ */ import_jsx_runtime.jsx(EmployerDashboard, {
@@ -77557,10 +77495,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .h-\[64px\] {
     height: 64px;
-  }
-
-  .h-\[68px\] {
-    height: 68px;
   }
 
   .h-\[80px\] {
@@ -81387,16 +81321,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
-  .shadow-blue-950\/40 {
-    --tw-shadow-color: #16245666;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .shadow-blue-950\/40 {
-      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-950) 40%, transparent) var(--tw-shadow-alpha), transparent);
-    }
-  }
-
   .shadow-emerald-100 {
     --tw-shadow-color: oklch(95% .052 163.051);
   }
@@ -82290,20 +82214,12 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
 
-    .sm\:text-\[11px\] {
-      font-size: 11px;
-    }
-
     .sm\:text-\[13px\] {
       font-size: 13px;
     }
 
     .sm\:text-\[17px\] {
       font-size: 17px;
-    }
-
-    .sm\:text-\[18px\] {
-      font-size: 18px;
     }
 
     .sm\:text-\[26px\] {
@@ -82499,10 +82415,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
     .lg\:gap-6 {
       gap: calc(var(--spacing) * 6);
-    }
-
-    .lg\:gap-8 {
-      gap: calc(var(--spacing) * 8);
     }
 
     .lg\:self-auto {
