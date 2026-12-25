@@ -41,6 +41,7 @@ import {
   type PharmaJob,
 } from '../data/jobs';
 import { DOMAIN_COLOR_THEMES } from '../data/domainColors';
+import { SeoContentSections } from './SeoContentSections';
 
 interface HomePageProps {
   jobs?: PharmaJob[];
@@ -56,6 +57,8 @@ interface HomePageProps {
   onNavigateEmployerPortal: () => void;
   onRequestManpower: () => void;
   onOpenFresherZone: () => void;
+  onOpenExperiencedJobs?: () => void;
+  onNavigateIndustry?: (slug: string) => void;
   onOpenCareerGuide: (tab: 'overview' | 'career-finder' | 'blog' | 'interview-prep' | 'resume-services') => void;
   onOpenCandidateTool: (tab: 'resume-builder' | 'free-job-alerts' | 'job-follow' | 'job-suggest') => void;
 }
@@ -252,6 +255,8 @@ export function HomePage({
   onNavigateEmployerPortal,
   onRequestManpower,
   onOpenFresherZone,
+  onOpenExperiencedJobs,
+  onNavigateIndustry,
   onOpenCareerGuide,
   onOpenCandidateTool,
 }: HomePageProps) {
@@ -407,6 +412,8 @@ export function HomePage({
             <img
               src={heroPanoramaImg}
               alt="Pharma jobs in India — QA QC production R&D and fresher pharmacy professionals at a modern pharmaceutical campus"
+              fetchPriority="high"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="photo-card-img w-full h-full object-cover object-center"
             />
@@ -1023,6 +1030,38 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* SEO Content Sections: Active Cities, Freshers vs Experienced, Employer Types & FAQs */}
+      <SeoContentSections
+        jobs={sourceJobs}
+        onSelectLocation={(loc) =>
+          onSearchSubmit({
+            query: '',
+            domain: 'All Domains',
+            location: loc,
+            experience: 'All Experience',
+          })
+        }
+        onSelectDomain={onSelectDomain}
+        onOpenFresherZone={onOpenFresherZone}
+        onOpenExperiencedJobs={() =>
+          onOpenExperiencedJobs
+            ? onOpenExperiencedJobs()
+            : onSearchSubmit({
+                query: '',
+                domain: 'All Domains',
+                location: 'All Locations',
+                experience: '1-3 Years',
+              })
+        }
+        onNavigateIndustry={(slug) => {
+          if (onNavigateIndustry) {
+            onNavigateIndustry(slug);
+          } else {
+            onViewAllJobs();
+          }
+        }}
+      />
 
       {/* 8. EMPLOYER PANORAMIC CTA BANNER: Post a Job | Bulk Hiring | Request Manpower */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-4">

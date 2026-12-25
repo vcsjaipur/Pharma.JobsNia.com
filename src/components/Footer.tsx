@@ -16,7 +16,20 @@ interface FooterProps {
   onOpenInfo: (topic: InfoTopic) => void;
 }
 
-const FOOTER_LOCATIONS = ['Jaipur', 'Baddi', 'Hyderabad', 'Mumbai', 'Ahmedabad', 'Pan India'];
+const FOOTER_LOCATIONS = [
+  'Jaipur',
+  'Baddi',
+  'Hyderabad',
+  'Mumbai',
+  'Ahmedabad',
+  'Bengaluru',
+  'Indore',
+  'Vadodara',
+  'Pune',
+  'Delhi NCR',
+  'Visakhapatnam',
+  'Pan India',
+];
 
 export function Footer({
   onNavigateHome,

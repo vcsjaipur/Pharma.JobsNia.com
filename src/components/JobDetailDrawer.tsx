@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   Briefcase,
   Building2,
+  Check,
   CheckCircle2,
   ChevronRight,
   GraduationCap,
@@ -10,8 +11,10 @@ import {
   MessageCircle,
   Phone,
   Send,
+  Share2,
   X,
 } from 'lucide-react';
+import { SITE_URL, getJobCanonicalPath } from '../data/seo';
 import {
   BRAND,
   PHARMA_JOBS,
@@ -44,6 +47,8 @@ export function JobDetailDrawer({
   onApplyJob,
   onSelectSimilarJob,
 }: JobDetailDrawerProps) {
+  const [copiedLink, setCopiedLink] = useState(false);
+
   useEffect(() => {
     if (!job) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -89,6 +94,20 @@ export function JobDetailDrawer({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => {
+                const url = `${SITE_URL}${getJobCanonicalPath(job)}`;
+                navigator.clipboard?.writeText(url).catch(() => {});
+                setCopiedLink(true);
+                window.setTimeout(() => setCopiedLink(false), 2000);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-[#1D6FD8] transition-colors cursor-pointer"
+              aria-label="Copy shareable job link"
+            >
+              {copiedLink ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
+              <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => onToggleSave(job.id)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border transition-colors cursor-pointer ${
                 isSaved
@@ -112,6 +131,14 @@ export function JobDetailDrawer({
 
         {/* Body */}
         <div className="px-6 py-7 space-y-7 flex-1">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12px] text-slate-500">
+            <span>Home</span>
+            <span aria-hidden="true">/</span>
+            <span>{job.domain}</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#0F2A56] font-medium truncate max-w-[220px]">{job.code}</span>
+          </nav>
+
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold ${theme.badgeBg} ${theme.badgeText}`}>

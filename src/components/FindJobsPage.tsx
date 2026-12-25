@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   Bell,
@@ -164,6 +164,8 @@ export function FindJobsPage({
   const sourceJobs = jobs && jobs.length >= 0 ? jobs : PHARMA_JOBS;
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
   const [alertSavedMsg, setAlertSavedMsg] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 12;
 
   const update = <K extends keyof JobFilters>(key: K, value: JobFilters[K]) => {
     onFiltersChange({ ...filters, [key]: value });
@@ -237,6 +239,31 @@ export function FindJobsPage({
     return list;
   }, [sourceJobs, filters, savedIds, applicationCountsByJob]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    filters.query,
+    filters.domain,
+    filters.designation,
+    filters.location,
+    filters.experience,
+    filters.salary,
+    filters.jobType,
+    filters.education,
+    filters.freshersOnly,
+    filters.walkInOnly,
+    filters.wfhOnly,
+    filters.savedOnly,
+    filters.sortBy,
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedJobs = useMemo(
+    () => filteredJobs.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filteredJobs, safePage]
+  );
+
   const activeFilterCount = [
     filters.query.trim() !== '',
     filters.domain !== 'All Domains',
@@ -257,6 +284,36 @@ export function FindJobsPage({
       {/* Top heading + search bar */}
       <section className="bg-panorama-hero border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-[12.5px] text-slate-500">
+            <button type="button" onClick={onBackHome} className="hover:text-[#1D6FD8] font-medium cursor-pointer">
+              Home
+            </button>
+            <span aria-hidden="true">/</span>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className={`hover:text-[#1D6FD8] cursor-pointer ${
+                filters.domain === 'All Domains' && (filters.location === 'All Locations' || filters.location === 'Pan India')
+                  ? 'text-[#0F2A56] font-semibold'
+                  : 'font-medium'
+              }`}
+            >
+              Pharma Jobs
+            </button>
+            {filters.domain !== 'All Domains' && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span className="text-[#0F2A56] font-semibold">{filters.domain}</span>
+              </>
+            )}
+            {filters.location !== 'All Locations' && filters.location !== 'Pan India' && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span className="text-[#0F2A56] font-semibold">{filters.location}</span>
+              </>
+            )}
+          </nav>
+
           <button
             type="button"
             onClick={onBackHome}
@@ -269,7 +326,13 @@ export function FindJobsPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F2A56]">
-                Corporate Pharma Jobs
+                {filters.domain !== 'All Domains' && filters.location !== 'All Locations' && filters.location !== 'Pan India'
+                  ? `${filters.domain} Jobs in ${filters.location}`
+                  : filters.location !== 'All Locations' && filters.location !== 'Pan India'
+                  ? `Pharma Jobs in ${filters.location}`
+                  : filters.domain !== 'All Domains'
+                  ? `${filters.domain} Jobs in India`
+                  : 'Corporate Pharma Jobs in India'}
               </h1>
               <p className="mt-1.5 text-[14px] text-slate-600">
                 100% Free for Job Seekers · No Login Needed to Apply · WhatsApp Apply Available · Call {BRAND.phone}
@@ -598,7 +661,7 @@ export function FindJobsPage({
                 </button>
               </div>
             ) : (
-              filteredJobs.map((job) => {
+              paginatedJobs.map((job) => {
                 const isSaved = savedIds.has(job.id);
                 const isApplied = appliedIds.has(job.id);
                 const theme = DOMAIN_COLOR_THEMES[job.domain];
@@ -734,6 +797,60 @@ export function FindJobsPage({
                   </article>
                 );
               })
+            )}
+
+            {filteredJobs.length > PAGE_SIZE && (
+              <nav
+                aria-label="Job results pagination"
+                className="pt-4 flex flex-wrap items-center justify-between gap-3"
+              >
+                <div className="text-[13px] text-slate-600 tabular-nums">
+                  Page <span className="font-semibold text-[#0F2A56]">{safePage}</span> of{' '}
+                  <span className="font-semibold text-[#0F2A56]">{totalPages}</span> ({filteredJobs.length} jobs)
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => {
+                      setCurrentPage((p) => Math.max(1, p - 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    Previous
+                  </button>
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => {
+                        setCurrentPage(pageNum);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      aria-current={pageNum === safePage ? 'page' : undefined}
+                      className={`h-9 min-w-[36px] px-2.5 rounded-lg text-[13px] font-semibold tabular-nums cursor-pointer ${
+                        pageNum === safePage
+                          ? 'bg-[#1D6FD8] text-white'
+                          : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => {
+                      setCurrentPage((p) => Math.min(totalPages, p + 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    Next
+                  </button>
+                </div>
+              </nav>
             )}
           </div>
         </div>

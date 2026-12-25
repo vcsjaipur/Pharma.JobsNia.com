@@ -1,170 +1,644 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Sitemap for VCS Jobs (Vardhman Consultancy Services)
-  http://www.vardhmanconsultancy.com
-  Email: Info@vardhmanconsultancy.com
-  Call: 9462789111
-  Address: Vaishali Nagar, Jaipur, Rajasthan, India
+  XML Sitemap for VCS Pharma Jobs (Vardhman Consultancy Services)
+  https://pharma.jobsnia.com/
+  Only active, genuine pages and live job openings are listed.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>http://www.vardhmanconsultancy.com/</loc>
+    <loc>https://pharma.jobsnia.com/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs/fresher-jobs</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs/fresher-jobs</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs/walk-in-jobs</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs/walk-in-jobs</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs/work-from-home-jobs</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs/work-from-home-jobs</loc>
+    <loc>https://pharma.jobsnia.com/industries/quality-assurance</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/quality-control</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/production-manufacturing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/regulatory-affairs</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/pharmacovigilance</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/clinical-research-operations</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/medical-affairs</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/pharmaceutical-sales-marketing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/research-development-rnd</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/plant-engineering-maintenance</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/industries/nutraceuticals</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Jaipur</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/quality-assurance</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/quality-control</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/production-manufacturing</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/regulatory-affairs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/pharmacovigilance</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/clinical-research-operations</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/medical-affairs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/pharmaceutical-sales-marketing</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/research-development-rnd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/plant-engineering-maintenance</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/industries/nutraceuticals</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs?location=Jaipur</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Baddi</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs?location=Baddi</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Hyderabad</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs?location=Hyderabad</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Mumbai</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs?location=Mumbai</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Ahmedabad</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/find-jobs?location=Ahmedabad</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Bengaluru</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/resume-builder</loc>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Indore</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Vadodara</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Pune</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Delhi%20NCR</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/find-jobs?location=Visakhapatnam</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/resume-builder</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/free-job-alerts</loc>
+    <loc>https://pharma.jobsnia.com/free-job-alerts</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/job-follow</loc>
+    <loc>https://pharma.jobsnia.com/job-follow</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/job-suggest</loc>
+    <loc>https://pharma.jobsnia.com/job-suggest</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/resources</loc>
+    <loc>https://pharma.jobsnia.com/resources</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/why-vcs</loc>
+    <loc>https://pharma.jobsnia.com/why-vcs</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/about</loc>
+    <loc>https://pharma.jobsnia.com/about</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/contact</loc>
+    <loc>https://pharma.jobsnia.com/contact</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/privacy-policy</loc>
+    <loc>https://pharma.jobsnia.com/privacy-policy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/terms-conditions</loc>
+    <loc>https://pharma.jobsnia.com/terms-conditions</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>http://www.vardhmanconsultancy.com/disclaimer</loc>
+    <loc>https://pharma.jobsnia.com/disclaimer</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/qa-trainee-documentation-compliance-jaipur-vcs-qa-101</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-ipqa-osd-injectables-baddi-vcs-qa-102</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/manager-qms-audit-readiness-hyderabad-vcs-qa-103</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/dgm-site-quality-assurance-head-ahmedabad-vcs-qa-104</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/vp-global-corporate-quality-mumbai-vcs-qa-105</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/trainee-chemist-quality-control-lab-jaipur-vcs-qc-201</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/officer-qc-hplc-gc-instrumentation-indore-vcs-qc-202</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/senior-executive-microbiology-lab-vadodara-vcs-qc-203</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/manager-qc-analytical-review-lims-pune-vcs-qc-204</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/gm-head-of-quality-control-stability-hyderabad-vcs-qc-205</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/production-trainee-osd-formulations-jaipur-vcs-pm-301</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-sterile-injectable-manufacturing-ahmedabad-vcs-pm-302</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/production-manager-api-synthesis-unit-visakhapatnam-vcs-pm-303</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/plant-head-osd-export-facility-baddi-vcs-pm-304</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/ceo-pharmaceutical-manufacturing-group-mumbai-vcs-pm-305</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/trainee-regulatory-affairs-documentation-jaipur-vcs-ra-401</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-anda-ectd-submissions-us-eu-bengaluru-vcs-ra-402</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/manager-regulatory-cmc-tech-transfers-mumbai-vcs-ra-403</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/head-emerging-markets-regulatory-affairs-gurugram-vcs-ra-404</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/director-global-regulatory-policy-strategy-bengaluru-vcs-ra-405</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/drug-safety-associate-trainee-jaipur-vcs-pv-501</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/safety-scientist-case-processing-argus-bengaluru-vcs-pv-502</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/manager-aggregate-reports-psur-pbrer-hyderabad-vcs-pv-503</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/dgm-signal-management-risk-evaluation-noida-vcs-pv-504</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/vp-global-drug-safety-deputy-qppv-hyderabad-vcs-pv-505</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/clinical-trial-assistant-cta-trainee-jaipur-vcs-cr-601</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/clinical-research-associate-cra-ii-mumbai-vcs-cr-602</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/clinical-project-manager-global-trials-bengaluru-vcs-cr-603</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/head-biostatistics-clinical-data-management-pune-vcs-cr-604</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/vp-global-clinical-operations-pune-vcs-cr-605</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/junior-medical-writer-scientific-comm-jaipur-vcs-ma-701</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/medical-science-liaison-msl-oncology-new-delhi-vcs-ma-702</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/medical-advisor-cardiometabolic-division-mumbai-vcs-ma-703</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/head-medical-affairs-clinical-governance-hyderabad-vcs-ma-704</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/chief-medical-officer-cmo-specialty-pharma-ahmedabad-vcs-ma-705</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/management-trainee-corporate-brand-marketing-jaipur-vcs-sm-801</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/area-business-manager-chronic-care-division-jaipur-vcs-sm-802</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/product-manager-specialty-dermatology-mumbai-vcs-sm-803</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/national-sales-head-hospital-critical-care-delhi-ncr-vcs-sm-804</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/vp-international-business-development-mumbai-export-hq-vcs-sm-805</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/research-associate-trainee-formulation-r-d-ahmedabad-vcs-rd-901</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/research-scientist-analytical-r-d-ard-hyderabad-vcs-rd-902</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/senior-scientist-process-chemistry-api-vadodara-vcs-rd-903</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/head-complex-injectables-biologics-r-d-bengaluru-vcs-rd-904</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/chief-scientific-officer-cso-global-r-d-vadodara-vcs-rd-905</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/graduate-engineer-trainee-pharma-utilities-jaipur-vcs-pe-1001</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-hvac-cleanroom-utilities-baddi-vcs-pe-1002</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/manager-instrumentation-automation-plc-indore-vcs-pe-1003</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/dgm-head-of-engineering-projects-ahmedabad-vcs-pe-1004</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/vp-corporate-engineering-sustainability-indore-vcs-pe-1005</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/senior-officer-equipment-qualification-validation-ahmedabad-vcs-qa-106</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-vendor-qualification-external-audits-hyderabad-vcs-qa-107</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/senior-chemist-dissolution-stability-lab-baddi-vcs-qc-206</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/officer-tablet-compression-coating-jaipur-vcs-pm-306</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/executive-granulation-blending-osd-indore-vcs-pm-307</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/assistant-manager-packaging-serialization-pune-vcs-pm-308</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/officer-row-dossiers-export-registrations-mumbai-vcs-ra-406</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/research-associate-analytical-method-development-adl-hyderabad-vcs-rd-906</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/medical-representative-mr-general-acute-care-jaipur-vcs-sm-806</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/territory-business-manager-cardiac-diabetic-bengaluru-vcs-sm-807</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/area-sales-manager-asm-gynecology-orthopedics-indore-vcs-sm-808</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/product-manager-chronic-specialty-brands-mumbai-vcs-sm-809</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/nutraceutical-formulation-scientist-functional-foods-ahmedabad-vcs-nu-101</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/qa-fssai-compliance-executive-dietary-supplements-baddi-vcs-nu-102</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/nutraceutical-sales-executive-territory-manager-jaipur-vcs-nu-103</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/production-trainee-gummies-softgels-protein-blends-vadodara-vcs-nu-104</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/regulatory-affairs-manager-fssai-ayush-export-mumbai-vcs-nu-105</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharma.jobsnia.com/jobs/qc-analyst-vitamins-probiotics-herbal-extracts-hyderabad-vcs-nu-106</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

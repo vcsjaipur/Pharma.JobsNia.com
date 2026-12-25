@@ -1,0 +1,354 @@
+import { BRAND, formatSalaryDisplay, getLocationJobCount, type PharmaJob } from './jobs';
+
+export const SITE_URL = 'https://pharma.jobsnia.com';
+
+export interface CityHubInfo {
+  name: string;
+  slug: string;
+  state: string;
+  description: string;
+  highlights: string[];
+}
+
+/**
+ * Only cities backed by genuine live openings or verified industrial corridors.
+ * Public city landing pages & sitemap URLs are emitted strictly when liveCount > 0.
+ */
+export const INDIA_PHARMA_CITY_HUBS: CityHubInfo[] = [
+  {
+    name: 'Jaipur',
+    slug: 'jaipur',
+    state: 'Rajasthan',
+    description:
+      'Explore corporate pharma jobs in Jaipur across WHO-GMP formulation plants, QA/QC labs, regulatory documentation, and regional sales headquarters.',
+    highlights: ['Oral Solid Dosage (OSD)', 'IPQA & QMS', 'Fresher Trainee Roles'],
+  },
+  {
+    name: 'Baddi',
+    slug: 'baddi',
+    state: 'Himachal Pradesh',
+    description:
+      'Find pharma manufacturing jobs in Baddi — North India’s premier pharmaceutical hub covering tablets, capsules, sterile injectables, QC, and plant engineering.',
+    highlights: ['Sterile & OSD Plants', 'Production Chemist', 'QA Validation & HVAC'],
+  },
+  {
+    name: 'Hyderabad',
+    slug: 'hyderabad',
+    state: 'Telangana',
+    description:
+      'Browse pharma jobs in Hyderabad across bulk drug / API manufacturing, USFDA-audited formulation sites, Pharmacovigilance, Clinical Research, and R&D.',
+    highlights: ['API & Bulk Drugs', 'Pharmacovigilance (ICSR)', 'Analytical R&D'],
+  },
+  {
+    name: 'Mumbai',
+    slug: 'mumbai',
+    state: 'Maharashtra',
+    description:
+      'Search corporate pharma jobs in Mumbai spanning Regulatory Affairs (eCTD/ANDA), Medical Affairs, Pharmaceutical Sales & Marketing, and export headquarters.',
+    highlights: ['Regulatory Affairs', 'Medical Affairs', 'Corporate Sales & Export'],
+  },
+  {
+    name: 'Ahmedabad',
+    slug: 'ahmedabad',
+    state: 'Gujarat',
+    description:
+      'Discover pharma jobs in Ahmedabad across formulation R&D centers, USFDA manufacturing plants, Quality Assurance, Quality Control, and Nutraceuticals.',
+    highlights: ['Formulation R&D', 'USFDA QA/QC', 'Nutraceuticals'],
+  },
+  {
+    name: 'Bengaluru',
+    slug: 'bengaluru',
+    state: 'Karnataka',
+    description:
+      'Apply to pharma and life-sciences jobs in Bengaluru across Clinical Research, Drug Safety / PV, Biologics QA, and Medical Writing teams.',
+    highlights: ['Clinical Operations', 'Drug Safety / PV', 'Biologics & Medical Writing'],
+  },
+  {
+    name: 'Indore',
+    slug: 'indore',
+    state: 'Madhya Pradesh',
+    description:
+      'View verified pharma jobs in Indore (Pithampur pharma belt) across manufacturing, IPQA, QC microbiology, packaging development, and utilities.',
+    highlights: ['Pithampur Pharma Belt', 'QC Microbiology', 'Packaging & Production'],
+  },
+  {
+    name: 'Vadodara',
+    slug: 'vadodara',
+    state: 'Gujarat',
+    description:
+      'Explore pharmaceutical jobs in Vadodara across API plants, injectables manufacturing, engineering maintenance, EHS, and supply chain roles.',
+    highlights: ['API & Injectables', 'Plant Engineering', 'EHS & Supply Chain'],
+  },
+  {
+    name: 'Pune',
+    slug: 'pune',
+    state: 'Maharashtra',
+    description:
+      'Find pharma jobs in Pune across Clinical Data Management, Pharmacovigilance, R&D labs, formulation manufacturing, and medical sales.',
+    highlights: ['CDM & PV Centers', 'R&D & Formulation', 'Field & Key Accounts'],
+  },
+  {
+    name: 'Delhi NCR',
+    slug: 'delhi-ncr',
+    state: 'Delhi / Gurugram / Noida',
+    description:
+      'Browse corporate pharma jobs in Delhi NCR including Gurugram, Noida, and New Delhi across Sales & Marketing, Regulatory Affairs, Nutraceuticals, and Medical Affairs.',
+    highlights: ['Gurugram & Noida HQ', 'Sales & Brand Mgmt', 'Nutraceuticals & RA'],
+  },
+  {
+    name: 'Visakhapatnam',
+    slug: 'visakhapatnam',
+    state: 'Andhra Pradesh',
+    description:
+      'Explore pharma jobs in Visakhapatnam (Vizag Pharma City) across API manufacturing, QC chemistry, QA compliance, and plant operations.',
+    highlights: ['API Manufacturing', 'QC & Analytical', 'Regulatory Compliance'],
+  },
+];
+
+export const UPCOMING_PHARMA_CORRIDORS: Array<{ name: string; nearbyHub: string }> = [
+  { name: 'Chandigarh', nearbyHub: 'Baddi' },
+  { name: 'Mohali', nearbyHub: 'Baddi' },
+  { name: 'Neemrana', nearbyHub: 'Jaipur' },
+  { name: 'Bhiwadi', nearbyHub: 'Delhi NCR' },
+  { name: 'Chennai', nearbyHub: 'Hyderabad' },
+];
+
+export function slugifyText(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72);
+}
+
+export function getJobSlug(job: PharmaJob): string {
+  const city = job.location.split(',')[0].trim();
+  return `${slugifyText(job.title)}-${slugifyText(city)}-${slugifyText(job.code)}`;
+}
+
+export function getJobCanonicalPath(job: PharmaJob): string {
+  return `/jobs/${getJobSlug(job)}`;
+}
+
+export function getJobBySlug(slug: string, jobsList: PharmaJob[]): PharmaJob | null {
+  const clean = slug.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+  if (!clean) return null;
+  return (
+    jobsList.find((j) => getJobSlug(j) === clean) ??
+    jobsList.find((j) => j.code.toLowerCase() === clean) ??
+    jobsList.find((j) => j.id.toLowerCase() === clean) ??
+    null
+  );
+}
+
+export function getActiveCityHubs(jobsList: PharmaJob[]): Array<CityHubInfo & { count: number }> {
+  return INDIA_PHARMA_CITY_HUBS.map((hub) => ({
+    ...hub,
+    count: getLocationJobCount(hub.name, jobsList),
+  })).filter((hub) => hub.count > 0);
+}
+
+export function parseSalaryRangeInr(raw: string): { minValue: number; maxValue: number } | null {
+  const cleaned = formatSalaryDisplay(raw);
+  const nums = cleaned.match(/\d+(?:\.\d+)?/g);
+  if (!nums || nums.length === 0) return null;
+  const minLpa = parseFloat(nums[0]);
+  const maxLpa = nums.length > 1 ? parseFloat(nums[1]) : minLpa;
+  if (!Number.isFinite(minLpa) || !Number.isFinite(maxLpa)) return null;
+  return {
+    minValue: Math.round(minLpa * 100000),
+    maxValue: Math.round(Math.max(minLpa, maxLpa) * 100000),
+  };
+}
+
+export function parseExperienceMonths(expBucket: string): { minMonths?: number; maxMonths?: number } {
+  const clean = expBucket.trim();
+  if (clean === '0-1 Years') return { minMonths: 0, maxMonths: 12 };
+  if (clean === '1-3 Years') return { minMonths: 12, maxMonths: 36 };
+  if (clean === '3-6 Years') return { minMonths: 36, maxMonths: 72 };
+  if (clean === '6-10 Years') return { minMonths: 72, maxMonths: 120 };
+  if (clean === '10-15 Years') return { minMonths: 120, maxMonths: 180 };
+  if (clean === '15+ Years') return { minMonths: 180 };
+  return {};
+}
+
+export function buildSingleJobPostingSchema(job: PharmaJob, datePosted = '2026-12-20', validThrough = '2027-06-30') {
+  const displaySalary = formatSalaryDisplay(job.salary);
+  const salaryRange = parseSalaryRangeInr(displaySalary);
+  const expMonths = parseExperienceMonths(job.experienceBucket);
+  const cityPart = job.location.split(',')[0].trim();
+  const statePart = job.location.split(',')[1]?.trim() || 'India';
+  const jobUrl = `${SITE_URL}${getJobCanonicalPath(job)}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    identifier: {
+      '@type': 'PropertyValue',
+      name: BRAND.shortLogo,
+      value: job.code,
+    },
+    description: [
+      `<p>${job.summary}</p>`,
+      `<p><strong>Department:</strong> ${job.domain} | <strong>Experience:</strong> ${job.experience} | <strong>Salary:</strong> ${displaySalary} | <strong>Qualification:</strong> ${job.education}</p>`,
+      job.responsibilities.length > 0
+        ? `<h3>Key Responsibilities</h3><ul>${job.responsibilities.map((r) => `<li>${r}</li>`).join('')}</ul>`
+        : '',
+      job.requirements.length > 0
+        ? `<h3>Requirements</h3><ul>${job.requirements.map((r) => `<li>${r}</li>`).join('')}</ul>`
+        : '',
+      `<p>Apply free with no login and direct WhatsApp apply via ${BRAND.name} (${SITE_URL}).</p>`,
+    ]
+      .filter(Boolean)
+      .join(''),
+    datePosted,
+    validThrough,
+    employmentType: 'FULL_TIME',
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: `${job.companyType} (Verified via ${BRAND.name})`,
+      sameAs: SITE_URL,
+      logo: `${SITE_URL}/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg`,
+    },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: cityPart,
+        addressRegion: statePart,
+        addressCountry: 'IN',
+      },
+    },
+    ...(salaryRange
+      ? {
+          baseSalary: {
+            '@type': 'MonetaryAmount',
+            currency: 'INR',
+            value: {
+              '@type': 'QuantitativeValue',
+              minValue: salaryRange.minValue,
+              maxValue: salaryRange.maxValue,
+              unitText: 'YEAR',
+            },
+          },
+        }
+      : {}),
+    educationRequirements: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: job.education,
+    },
+    ...(expMonths.minMonths !== undefined
+      ? {
+          experienceRequirements: {
+            '@type': 'OccupationalExperienceRequirements',
+            monthsOfExperience: expMonths.minMonths,
+          },
+        }
+      : {}),
+    applicantLocationRequirements: {
+      '@type': 'Country',
+      name: 'IN',
+    },
+    industry: 'Pharmaceuticals',
+    occupationalCategory: job.domain,
+    skills: job.skills.join(', '),
+    directApply: true,
+    url: jobUrl,
+  };
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}`,
+    })),
+  };
+}
+
+export const PHARMA_SEO_FAQS: Array<{ question: string; answer: string }> = [
+  {
+    question: 'Is VCS Pharma Jobs free for pharmaceutical job seekers?',
+    answer:
+      'Yes. Searching pharmaceutical jobs, building an ATS pharma resume, setting Free Job Alerts, and applying via Quick Apply or WhatsApp Apply are 100% free for job seekers on VCS Pharma Jobs (Vardhman Consultancy Services). We never charge candidates any registration or placement fee.',
+  },
+  {
+    question: 'Do I need to create an account or log in to apply for pharma jobs?',
+    answer:
+      'No login is required. Candidates can browse live corporate openings across QA, QC, Production, R&D, Regulatory Affairs, Pharmacovigilance, Clinical Research, Medical Affairs, Sales, Plant Engineering, and Nutraceuticals and apply directly with their resume PDF or via WhatsApp.',
+  },
+  {
+    question: 'Which Indian pharma hubs have live job openings right now?',
+    answer:
+      'Current openings cover major pharmaceutical manufacturing and corporate hubs across India including Jaipur, Baddi, Hyderabad, Mumbai, Ahmedabad, Bengaluru, Indore, Vadodara, Pune, Delhi NCR, and Visakhapatnam. Only cities with genuine active openings are indexed as live location pages.',
+  },
+  {
+    question: 'Can B.Pharm, M.Pharm, D.Pharm, and M.Sc freshers find jobs here?',
+    answer:
+      'Yes. Our dedicated Fresher Pharma Jobs section lists entry-level trainee openings in Quality Assurance (IPQA & Documentation), Quality Control (HPLC / Microbiology), Production, Research & Development, Pharmacovigilance, and Medical Representative (MR) roles.',
+  },
+  {
+    question: 'How do pharmaceutical employers post vacancies on VCS Pharma Jobs?',
+    answer:
+      'Pharma HR teams and employers can register on the Employer Portal, submit corporate job requirements, manage incoming candidate applications, review profiles, and coordinate shortlists with Vardhman Consultancy Services.',
+  },
+];
+
+export function buildFaqSchema(faqs: Array<{ question: string; answer: string }> = PHARMA_SEO_FAQS) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+/**
+ * Optional Google Analytics 4 loader.
+ * Activates only when VITE_GA_MEASUREMENT_ID is explicitly provided at build time.
+ */
+export function initGoogleAnalytics(): void {
+  const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim();
+  if (!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId)) return;
+  if (document.getElementById('vcs-ga4-script')) return;
+
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function gtag(...args: unknown[]) {
+    w.dataLayer?.push(args);
+  };
+  w.gtag('js', new Date());
+  w.gtag('config', measurementId, { anonymize_ip: true });
+
+  const script = document.createElement('script');
+  script.id = 'vcs-ga4-script';
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+  document.head.appendChild(script);
+}
+
+export function trackGaPageView(path: string, title: string): void {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === 'function') {
+    w.gtag('event', 'page_view', { page_path: path, page_title: title });
+  }
+}

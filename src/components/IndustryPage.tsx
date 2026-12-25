@@ -111,6 +111,16 @@ export function IndustryPage({
       {/* Clean Hero Header */}
       <section className="bg-white border-b border-[#E6ECF2]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-[12.5px] text-slate-500">
+            <button type="button" onClick={onBackHome} className="hover:text-[#1D6FD8] font-medium cursor-pointer">
+              Home
+            </button>
+            <span aria-hidden="true">/</span>
+            <span>Departments</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#0F2A56] font-semibold">{info.domain}</span>
+          </nav>
+
           <button
             type="button"
             onClick={onBackHome}
