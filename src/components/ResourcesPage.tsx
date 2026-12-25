@@ -52,11 +52,11 @@ export function ResourcesPage({
   const careerResult = useMemo(() => {
     const isFresh = experience === 'Fresher' || experience === '0-1';
     const salaryMap: Record<string, string> = {
-      Fresher: '₹2.6 – ₹4.5 LPA',
-      '0-1': '₹3.0 – ₹5.0 LPA',
-      '1-3': '₹4.5 – ₹9.5 LPA',
-      '3-5': '₹7.5 – ₹15 LPA',
-      '5+ Years': '₹14 – ₹55+ LPA',
+      Fresher: '₹2.6 – 4.5 LPA',
+      '0-1': '₹3.0 – 5.0 LPA',
+      '1-3': '₹4.5 – 9.5 LPA',
+      '3-5': '₹7.5 – 15 LPA',
+      '5+ Years': '₹14 – 55+ LPA',
     };
 
     if (environment === 'Laboratory') {

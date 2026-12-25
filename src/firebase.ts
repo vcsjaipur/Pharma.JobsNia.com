@@ -600,7 +600,7 @@ export async function saveJobToCloud(
       experienceBucket: (job.experienceBucket || '1-3 Years').slice(0, 30),
       isFresher: Boolean(job.isFresher),
       salary: job.salary.trim().slice(0, 60),
-      salaryBucket: (job.salaryBucket || '₹5 - ₹12 LPA').slice(0, 40),
+      salaryBucket: (job.salaryBucket || '₹5 - 12 LPA').slice(0, 40),
       jobType: (job.jobType || 'Full-Time · On-Site').slice(0, 60),
       education: (job.education || 'B.Pharm / M.Pharm').slice(0, 120),
       educationGroup: (job.educationGroup || 'B.Pharm').slice(0, 40),

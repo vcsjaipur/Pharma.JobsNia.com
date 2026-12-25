@@ -20,6 +20,7 @@ import {
   PHARMA_DOMAINS,
   PHARMA_JOBS,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   type DesignationLevel,
   type ExperienceBucket,
@@ -80,9 +81,9 @@ const EXPERIENCE_OPTIONS: ExperienceBucket[] = [
 
 const SALARY_OPTIONS: SalaryBucket[] = [
   'Up to ₹5 LPA',
-  '₹5 - ₹12 LPA',
-  '₹12 - ₹25 LPA',
-  '₹25 - ₹50 LPA',
+  '₹5 - 12 LPA',
+  '₹12 - 25 LPA',
+  '₹25 - 50 LPA',
   '₹50+ LPA',
 ];
 
@@ -201,14 +202,10 @@ export function FindJobsPage({
       }
       if (filters.domain !== 'All Domains' && job.domain !== filters.domain) return false;
       if (filters.designation !== 'All Designations' && job.designationLevel !== filters.designation) return false;
-      if (filters.location !== 'All Locations') {
-        if (filters.location === 'Pan India') {
-          if (job.regionGroup !== 'Pan India' && job.regionGroup !== 'Jaipur') return false;
-        } else {
-          const matchesRegion = job.regionGroup === filters.location;
-          const matchesCity = job.location.toLowerCase().includes(filters.location.toLowerCase());
-          if (!matchesRegion && !matchesCity) return false;
-        }
+      if (filters.location !== 'All Locations' && filters.location !== 'Pan India') {
+        const matchesRegion = job.regionGroup === filters.location;
+        const matchesCity = job.location.toLowerCase().includes(filters.location.toLowerCase());
+        if (!matchesRegion && !matchesCity) return false;
       }
       if (filters.experience !== 'All Experience' && job.experienceBucket !== filters.experience) return false;
       if (filters.salary !== 'All Salaries' && job.salaryBucket !== filters.salary) return false;
@@ -238,7 +235,7 @@ export function FindJobsPage({
       return [...list].sort((a, b) => a.title.localeCompare(b.title));
     }
     return list;
-  }, [filters, savedIds, applicationCountsByJob]);
+  }, [sourceJobs, filters, savedIds, applicationCountsByJob]);
 
   const activeFilterCount = [
     filters.query.trim() !== '',
@@ -649,7 +646,7 @@ export function FindJobsPage({
                         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-700 tabular-nums">
                           <span>{job.experience}</span>
                           <span className="text-slate-400" aria-hidden="true">·</span>
-                          <span className="font-bold text-emerald-800">{job.salary}</span>
+                          <span className="font-bold text-emerald-800">{formatSalaryDisplay(job.salary)}</span>
                           <span className="text-slate-400" aria-hidden="true">·</span>
                           <span>{job.education}</span>
                           <span className="text-slate-400" aria-hidden="true">·</span>

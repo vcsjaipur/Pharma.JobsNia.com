@@ -16,6 +16,7 @@ import {
   BRAND,
   PHARMA_JOBS,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   type PharmaJob,
 } from '../data/jobs';
@@ -147,7 +148,7 @@ export function JobDetailDrawer({
             <div>
               <div className="text-[12px] text-slate-500">Salary</div>
               <div className="mt-1 text-[14px] font-bold text-emerald-700 tabular-nums">
-                {job.salary}
+                {formatSalaryDisplay(job.salary)}
               </div>
             </div>
             <div>
@@ -245,7 +246,7 @@ export function JobDetailDrawer({
                       <div className="min-w-0">
                         <div className="text-[14px] font-bold text-[#0F2A56] truncate">{sim.title}</div>
                         <div className="text-[12px] text-slate-600 mt-0.5 truncate tabular-nums">
-                          {sim.location} · {sim.experience} · <span className="font-semibold text-emerald-700">{sim.salary}</span>
+                          {sim.location} · {sim.experience} · <span className="font-semibold text-emerald-700">{formatSalaryDisplay(sim.salary)}</span>
                         </div>
                       </div>
                       <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />

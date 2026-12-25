@@ -27,7 +27,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { BRAND, PHARMA_DOMAINS, type DomainName } from '../data/jobs';
+import { BRAND, PHARMA_DOMAINS, formatSalaryDisplay, type DomainName } from '../data/jobs';
 import { hashPasswordLocal } from '../types/candidate';
 import {
   EMPLOYER_PLANS,
@@ -146,7 +146,7 @@ export function EmployerDashboard({
   const [jobLevel, setJobLevel] = useState('Mid Level');
   const [jobLocation, setJobLocation] = useState('Jaipur, Rajasthan');
   const [jobExp, setJobExp] = useState('2 - 5 Years');
-  const [jobSalary, setJobSalary] = useState('₹5 - ₹8 LPA');
+  const [jobSalary, setJobSalary] = useState('₹5 - 8 LPA');
   const [jobQual, setJobQual] = useState('B.Pharm / M.Pharm');
   const [jobSkills, setJobSkills] = useState('GMP, cGMP, SOP, QA');
   const [jobType, setJobType] = useState('Full Time');
@@ -744,7 +744,7 @@ export function EmployerDashboard({
                       </div>
                       <h3 className="mt-1 font-display text-[17px] font-semibold text-slate-900">{job.title}</h3>
                       <p className="text-[13px] text-slate-600 tabular-nums">
-                        {job.domain} · {job.location} · {job.salary} · {job.applicationsCount} Applications
+                        {job.domain} · {job.location} · {formatSalaryDisplay(job.salary)} · {job.applicationsCount} Applications
                       </p>
                     </div>
                     <span className={`px-2.5 py-1 rounded-md text-[12px] font-semibold ${

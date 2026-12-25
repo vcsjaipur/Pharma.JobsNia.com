@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User as FirebaseUser } from 'firebase/auth';
-import { BRAND, PHARMA_DOMAINS, PHARMA_JOBS, type PharmaJob } from '../data/jobs';
+import { BRAND, PHARMA_DOMAINS, PHARMA_JOBS, formatSalaryDisplay, type PharmaJob } from '../data/jobs';
 import {
   formatFileSize,
   hashPasswordLocal,
@@ -154,7 +154,7 @@ export function JobSeekerDashboard({
   // Alert creation state
   const [alertDomain, setAlertDomain] = useState<string>('Quality Assurance');
   const [alertLocation, setAlertLocation] = useState('Jaipur');
-  const [alertSalary, setAlertSalary] = useState('₹5 - ₹12 LPA');
+  const [alertSalary, setAlertSalary] = useState('₹5 - 12 LPA');
   const [alertExp, setAlertExp] = useState('3-6 Years');
 
   // Message reply state
@@ -709,7 +709,7 @@ export function JobSeekerDashboard({
                           {app.jobTitle}
                         </h3>
                         <p className="text-[13px] text-slate-600 tabular-nums">
-                          {app.domain} · {app.location} · <span className="text-[#15803D] font-medium">{app.salary}</span>
+                          {app.domain} · {app.location} · <span className="text-[#15803D] font-medium">{formatSalaryDisplay(app.salary)}</span>
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -764,7 +764,7 @@ export function JobSeekerDashboard({
                     <div>
                       <h3 className="font-display text-[16px] font-semibold text-slate-900">{job.title}</h3>
                       <p className="text-[13px] text-slate-600 mt-0.5 tabular-nums">
-                        {job.companyType} · {job.location} · {job.salary}
+                        {job.companyType} · {job.location} · {formatSalaryDisplay(job.salary)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -809,7 +809,7 @@ export function JobSeekerDashboard({
                       <p className="text-[13px] text-slate-600 mt-1 tabular-nums">
                         {job.companyType} · {job.location} · {job.experience}
                       </p>
-                      <p className="text-[13px] font-semibold text-[#15803D] mt-1 tabular-nums">{job.salary}</p>
+                      <p className="text-[13px] font-semibold text-[#15803D] mt-1 tabular-nums">{formatSalaryDisplay(job.salary)}</p>
                     </div>
                     <div className="flex items-center gap-2 pt-3 border-t border-[#E6ECF2]">
                       <button
@@ -882,7 +882,7 @@ export function JobSeekerDashboard({
                     <div className="text-[14px]">
                       <div className="font-semibold text-slate-900">{al.domain}</div>
                       <div className="text-[13px] text-slate-500 tabular-nums">
-                        {al.location} · {al.salary} · {al.experience} · Email Alert
+                        {al.location} · {formatSalaryDisplay(al.salary)} · {al.experience} · Email Alert
                       </div>
                     </div>
                     <div className="flex items-center gap-3">

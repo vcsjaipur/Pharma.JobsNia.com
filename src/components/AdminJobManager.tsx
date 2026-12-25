@@ -74,9 +74,9 @@ const EXP_BUCKETS: ExperienceBucket[] = [
 
 const SALARY_BUCKETS: SalaryBucket[] = [
   'Up to ₹5 LPA',
-  '₹5 - ₹12 LPA',
-  '₹12 - ₹25 LPA',
-  '₹25 - ₹50 LPA',
+  '₹5 - 12 LPA',
+  '₹12 - 25 LPA',
+  '₹25 - 50 LPA',
   '₹50+ LPA',
 ];
 
@@ -118,8 +118,8 @@ const EMPTY_JOB_DRAFT: Omit<AdminJobRecord, 'id'> = {
   experience: '2 - 5 Years',
   experienceBucket: '1-3 Years',
   isFresher: false,
-  salary: '₹4.5 - ₹8.5 LPA',
-  salaryBucket: '₹5 - ₹12 LPA',
+  salary: '₹4.5 - 8.5 LPA',
+  salaryBucket: '₹5 - 12 LPA',
   jobType: 'Full-Time · On-Site',
   education: 'B.Pharm / M.Pharm',
   educationGroup: 'B.Pharm',
@@ -665,7 +665,7 @@ export function AdminJobManager({
                 <input
                   value={draft.salary}
                   onChange={(e) => setDraft({ ...draft, salary: e.target.value })}
-                  placeholder="₹4.5 - ₹8.5 LPA"
+                  placeholder="₹4.5 - 8.5 LPA"
                   className={inputCls}
                 />
               </div>

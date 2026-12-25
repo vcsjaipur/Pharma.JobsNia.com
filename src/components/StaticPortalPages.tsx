@@ -19,6 +19,7 @@ import {
   PHARMA_JOBS,
   buildWhatsAppApplyUrl,
   buildWhatsAppGeneralUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   type PharmaJob,
 } from '../data/jobs';
@@ -26,6 +27,7 @@ import { DOMAIN_COLOR_THEMES } from '../data/domainColors';
 
 interface JobSubsetPageProps {
   mode: 'fresher' | 'walkin' | 'wfh';
+  jobs?: PharmaJob[];
   appliedIds: Set<string>;
   onSelectJob: (job: PharmaJob) => void;
   onApplyJob: (job: PharmaJob) => void;
@@ -34,28 +36,30 @@ interface JobSubsetPageProps {
 
 export function JobSubsetPage({
   mode,
+  jobs,
   appliedIds,
   onSelectJob,
   onApplyJob,
   onBackHome,
 }: JobSubsetPageProps) {
+  const sourceJobs = jobs && jobs.length > 0 ? jobs : PHARMA_JOBS;
   const meta =
     mode === 'fresher'
       ? {
           title: 'Fresher Corner — Verified Fresher Pharma Jobs',
           subtitle: 'Dedicated entry-level corporate openings for B.Pharm, M.Pharm, M.Sc, D.Pharm, B.Tech, and MBA freshers.',
-          jobs: PHARMA_JOBS.filter((j) => j.isFresher),
+          jobs: sourceJobs.filter((j) => j.isFresher),
         }
       : mode === 'walkin'
       ? {
           title: 'Verified Walk-in Pharma Drives',
           subtitle: 'Verified interview drives with date, time, and location. Register online so your CV enters the VCS Resume Bank.',
-          jobs: PHARMA_JOBS.filter((j) => j.regionGroup === 'Jaipur' || j.id === 'qa-02' || j.id === 'pm-02').slice(0, 8),
+          jobs: sourceJobs.filter((j) => j.regionGroup === 'Jaipur' || j.id === 'qa-02' || j.id === 'pm-02').slice(0, 8),
         }
       : {
           title: 'Work From Home & Hybrid Pharma Jobs',
           subtitle: 'Verified corporate hybrid and remote-eligible openings across Regulatory Affairs, Pharmacovigilance, and Medical Affairs.',
-          jobs: PHARMA_JOBS.filter((j) => j.jobType.includes('Hybrid')),
+          jobs: sourceJobs.filter((j) => j.jobType.includes('Hybrid')),
         };
 
   return (
@@ -82,7 +86,9 @@ export function JobSubsetPage({
             <div className="rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white aspect-[4/3] max-w-xs md:ml-auto w-full">
               <img
                 src={happyPharmaFresherImg}
-                alt="Happy young pharmacy fresher in a crisp white lab coat"
+                alt="Fresher pharma jobs in India — smiling B.Pharm graduate in white laboratory coat"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -99,7 +105,13 @@ export function JobSubsetPage({
             <div className="rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white aspect-[4/3] max-w-xs md:ml-auto w-full">
               <img
                 src={mode === 'walkin' ? pharmaInterviewSuccessImg : pharmaIndiaHubsImg}
-                alt={mode === 'walkin' ? 'Pharma walk-in interview discussion' : 'Modern pharmaceutical corporate office campus'}
+                alt={
+                  mode === 'walkin'
+                    ? 'Pharma walk-in interview drive in India for QA QC and production jobs'
+                    : 'Work from home and hybrid pharma jobs corporate office in India'
+                }
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
@@ -126,7 +138,7 @@ export function JobSubsetPage({
                     <span className="inline-flex items-center gap-1 font-medium"><Building2 className="h-3.5 w-3.5 text-slate-500" /> {getCompanyDisplayLabel(job)}</span>
                     <span>{job.location}</span>
                     <span>{job.experience}</span>
-                    <span className="font-bold text-emerald-800">{job.salary}</span>
+                    <span className="font-bold text-emerald-800">{formatSalaryDisplay(job.salary)}</span>
                   </p>
                   {mode === 'walkin' && (
                     <p className="text-[12px] font-medium text-[#15803D] inline-flex items-center gap-1.5 pt-1 tabular-nums">
@@ -192,7 +204,9 @@ export function WhyJobsNathPage({ onBackHome, onBrowseJobs }: { onBackHome: () =
           <div className="rounded-2xl overflow-hidden border-4 border-white shadow-md aspect-[16/10] bg-blue-50">
             <img
               src={pharmaCareerGrowthImg}
-              alt="Happy diverse pharmaceutical professionals celebrating teamwork"
+              alt="VCS Pharma Jobs recruitment team supporting corporate pharma careers across India"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-top"
             />
@@ -251,7 +265,9 @@ export function AboutPortalPage({ onBackHome, onContact }: { onBackHome: () => v
           <div className="aspect-[16/7] w-full overflow-hidden bg-gradient-to-r from-blue-100 to-emerald-100">
             <img
               src={pharmaIndiaHubsImg}
-              alt="Modern pharmaceutical corporate research campus in India"
+              alt="Pharmaceutical corporate campus hiring QA QC R&D and production professionals in India"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />

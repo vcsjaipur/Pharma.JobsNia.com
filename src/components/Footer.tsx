@@ -48,7 +48,9 @@ export function Footer({
             >
               <img
                 src="/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg"
-                alt="Vardhman Consultancy Services — Connecting Talent with Opportunity"
+                alt="VCS Pharma Jobs — Vardhman Consultancy Services logo for pharma jobs in India"
+                loading="lazy"
+                decoding="async"
                 className="h-12 md:h-16 w-auto object-contain block"
               />
             </button>

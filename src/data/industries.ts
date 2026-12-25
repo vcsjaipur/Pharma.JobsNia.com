@@ -60,7 +60,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['cGMP', 'QMS', 'CAPA', 'Change Control', 'IPQA', 'IQ / OQ / PQ', 'USFDA Audits', 'ALCOA+'],
-    salaryRange: '₹2.6 LPA – ₹1.3 Cr (Fresher to VP / Global Head)',
+    salaryRange: '₹2.6 LPA – 1.3 Cr (Fresher to VP / Global Head)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'QA Trainee · Documentation Associate · Jr. IPQA Officer' },
@@ -84,7 +84,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['HPLC', 'GC', 'LC-MS', 'Empower 3', 'GLP', 'LIMS', 'Sterility Testing', 'BET', 'Stability'],
-    salaryRange: '₹2.4 LPA – ₹54 LPA (Fresher to GM / Head QC)',
+    salaryRange: '₹2.4 LPA – 54 LPA (Fresher to GM / Head QC)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Trainee Chemist · Jr. Microbiologist · Lab Analyst' },
@@ -110,7 +110,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['Granulation', 'Compression', 'Coating', 'Aseptic Processing', 'Lyophilization', 'API Scale-Up', 'Lean Six Sigma', 'cGMP'],
-    salaryRange: '₹2.5 LPA – ₹2.8 Cr (Fresher to Plant Head / CEO)',
+    salaryRange: '₹2.5 LPA – 2.8 Cr (Fresher to Plant Head / CEO)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Production Trainee · Operator / Technician' },
@@ -137,7 +137,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['CTD / eCTD', 'ANDA', 'DMF', 'NDA', 'CMC Strategy', 'Artwork Review', 'ICH', 'USFDA / EMA'],
-    salaryRange: '₹2.8 LPA – ₹1.45 Cr (Fresher to Director Global RA)',
+    salaryRange: '₹2.8 LPA – 1.45 Cr (Fresher to Director Global RA)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'RA Trainee · RA Associate · Documentation Executive' },
@@ -163,7 +163,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['ICSR', 'MedDRA', 'Oracle Argus', 'PSUR / PBRER', 'DSUR', 'RMP', 'Signal Detection', 'GVP'],
-    salaryRange: '₹3.2 LPA – ₹1.65 Cr (Fresher to VP / Deputy QPPV)',
+    salaryRange: '₹3.2 LPA – 1.65 Cr (Fresher to VP / Deputy QPPV)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Drug Safety Associate Trainee · Jr. ICSR Processor · MedDRA Coder' },
@@ -189,7 +189,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['ICH-GCP', 'Clinical Trials', 'CRA', 'CDM', 'eTMF', 'SDV', 'CDISC', 'SAS / Medidata Rave'],
-    salaryRange: '₹2.8 LPA – ₹1.85 Cr (Fresher to VP Global Clinical Ops)',
+    salaryRange: '₹2.8 LPA – 1.85 Cr (Fresher to VP Global Clinical Ops)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Clinical Trial Assistant (CTA) · Clinical Data Associate' },
@@ -211,7 +211,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['Medical Writing', 'KOL Engagement', 'MSL', 'MLR Approval', 'Phase IV Studies', 'HEOR', 'PubMed'],
-    salaryRange: '₹3.6 LPA – ₹2.1 Cr (Fresher to CMO)',
+    salaryRange: '₹3.6 LPA – 2.1 Cr (Fresher to CMO)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Junior Medical Writer · Scientific Communication Associate' },
@@ -235,7 +235,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['Sales', 'Marketing', 'Brand Strategy', 'Doctor Detailing', 'Key Accounts', 'IQVIA', 'Out-Licensing', 'P&L'],
-    salaryRange: '₹3.5 LPA – ₹98 LPA+ (Fresher to VP International BD)',
+    salaryRange: '₹3.5 LPA – 98 LPA+ (Fresher to VP International BD)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Management Trainee · MR / Territory Business Manager' },
@@ -267,7 +267,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['Formulation Development', 'Analytical Development', 'LC-MS', 'Method Validation', 'QbD', 'DoE', 'NDDS', 'API Process'],
-    salaryRange: '₹3.2 LPA – ₹2.6 Cr (Fresher to CSO Global R&D)',
+    salaryRange: '₹3.2 LPA – 2.6 Cr (Fresher to CSO Global R&D)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Research Associate / Junior Scientist · Preformulation Trainee' },
@@ -292,7 +292,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['HVAC', 'BMS', 'WFI / Pure Steam', 'SCADA / PLC', '21 CFR Part 11', 'Calibration', 'Capex', 'Preventive Maintenance'],
-    salaryRange: '₹2.8 LPA – ₹1.7 Cr (Fresher to VP Corporate Engineering)',
+    salaryRange: '₹2.8 LPA – 1.7 Cr (Fresher to VP Corporate Engineering)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Graduate Engineer Trainee · Calibration Technician' },
@@ -317,7 +317,7 @@ export const INDUSTRY_DOMAINS: IndustryDomainInfo[] = [
     ],
     corporateRoles: SHARED_CORPORATE_ROLES,
     skills: ['FSSAI Compliance', 'Nutraceutical Formulation', 'Dietary Supplements', 'Botanical Extracts', 'HACCP', 'ISO 22000', 'Probiotic Assay', 'Label Claims'],
-    salaryRange: '₹2.4 LPA – ₹85 LPA (Trainee to Business Head)',
+    salaryRange: '₹2.4 LPA – 85 LPA (Trainee to Business Head)',
     growthPath: ['Trainee', 'Officer', 'Executive', 'Manager', 'GM', 'Director', 'CEO'],
     hierarchy: [
       { level: 'Entry', titles: 'Production Trainee · QC / QA Officer · Territory Executive' },

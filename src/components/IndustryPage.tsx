@@ -26,6 +26,7 @@ import {
   BRAND,
   PHARMA_JOBS,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   type PharmaJob,
 } from '../data/jobs';
@@ -55,6 +56,7 @@ function getDomainHeroImage(slug: string): string {
 
 interface IndustryPageProps {
   info: IndustryDomainInfo;
+  jobs?: PharmaJob[];
   appliedIds: Set<string>;
   onSelectDomainSlug: (slug: string) => void;
   onSelectJob: (job: PharmaJob) => void;
@@ -90,6 +92,7 @@ function getDomainIcon(slug: string) {
 
 export function IndustryPage({
   info,
+  jobs,
   appliedIds,
   onSelectDomainSlug,
   onSelectJob,
@@ -99,8 +102,9 @@ export function IndustryPage({
 }: IndustryPageProps) {
   const Icon = getDomainIcon(info.slug);
   const theme = DOMAIN_COLOR_THEMES[info.domain];
-  const domainJobs = PHARMA_JOBS.filter((j) => j.domain === info.domain).slice(0, 6);
-  const totalDomainJobs = PHARMA_JOBS.filter((j) => j.domain === info.domain).length;
+  const sourceJobs = jobs && jobs.length > 0 ? jobs : PHARMA_JOBS;
+  const domainJobs = sourceJobs.filter((j) => j.domain === info.domain).slice(0, 6);
+  const totalDomainJobs = sourceJobs.filter((j) => j.domain === info.domain).length;
 
   return (
     <main className="bg-[#F7F9FC] min-h-[calc(100vh-140px)]">
@@ -142,7 +146,7 @@ export function IndustryPage({
 
               <div className="pt-1 text-[14px] text-slate-700">
                 Typical Salary Range:{' '}
-                <span className="font-semibold text-[#15803D] tabular-nums">{info.salaryRange}</span>
+                <span className="font-semibold text-[#15803D] tabular-nums">{formatSalaryDisplay(info.salaryRange)}</span>
               </div>
 
               <div className="flex flex-wrap gap-2.5 pt-2">
@@ -166,7 +170,9 @@ export function IndustryPage({
             <div className="rounded-2xl overflow-hidden border-4 border-white shadow-card-hover bg-gradient-to-br from-blue-50 to-purple-50 aspect-[16/10] w-full">
               <img
                 src={getDomainHeroImage(info.slug)}
-                alt={`${info.domain} pharmaceutical professionals at work`}
+                alt={`${info.domain} pharma jobs in India — pharmaceutical professionals at work`}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
@@ -323,7 +329,7 @@ export function IndustryPage({
                   </p>
                   <div className="mt-3 text-[13px] text-slate-700 tabular-nums space-y-1">
                     <div>{job.location} · {job.experience}</div>
-                    <div className="font-bold text-emerald-800">{job.salary}</div>
+                    <div className="font-bold text-emerald-800">{formatSalaryDisplay(job.salary)}</div>
                   </div>
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-2">

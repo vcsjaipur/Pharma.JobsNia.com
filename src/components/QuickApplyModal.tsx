@@ -10,7 +10,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { BRAND, buildWhatsAppApplyUrl, getCompanyDisplayLabel, type PharmaJob } from '../data/jobs';
+import { BRAND, buildWhatsAppApplyUrl, formatSalaryDisplay, getCompanyDisplayLabel, type PharmaJob } from '../data/jobs';
 import { DOMAIN_COLOR_THEMES } from '../data/domainColors';
 
 export interface GuestApplicationPayload {
@@ -160,7 +160,7 @@ export function QuickApplyModal({
                 <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                 {job.location}
               </span>
-              <span className="font-semibold text-emerald-700">{job.salary}</span>
+              <span className="font-semibold text-emerald-700">{formatSalaryDisplay(job.salary)}</span>
             </div>
           </div>
           <button

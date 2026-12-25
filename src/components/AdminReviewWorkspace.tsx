@@ -170,7 +170,7 @@ export function AdminReviewWorkspace({
   const [efDomain, setEfDomain] = useState<DomainName>('Quality Assurance');
   const [efLocation, setEfLocation] = useState('Jaipur, Rajasthan');
   const [efExperience, setEfExperience] = useState('2 - 5 Years');
-  const [efSalary, setEfSalary] = useState('₹4.5 - ₹8.5 LPA');
+  const [efSalary, setEfSalary] = useState('₹4.5 - 8.5 LPA');
   const [efVacancies, setEfVacancies] = useState('2');
   const [efQualification, setEfQualification] = useState('B.Pharm / M.Pharm');
   const [efJobType, setEfJobType] = useState('Full-Time · On-Site');
@@ -1133,7 +1133,7 @@ export function AdminReviewWorkspace({
                 </div>
                 <div>
                   <label className="block text-[12px] font-semibold text-slate-700 mb-1">Salary Range</label>
-                  <input value={efSalary} onChange={(e) => setEfSalary(e.target.value)} placeholder="₹4.5 - ₹8.5 LPA" className={inputCls} />
+                  <input value={efSalary} onChange={(e) => setEfSalary(e.target.value)} placeholder="₹4.5 - 8.5 LPA" className={inputCls} />
                 </div>
                 <div>
                   <label className="block text-[12px] font-semibold text-slate-700 mb-1">Vacancies</label>

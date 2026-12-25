@@ -30,11 +30,10 @@ import indiaPanoramaImg from '../assets/images/india_pharma_panorama_2027_179811
 import pharmaCareerGrowthImg from '../assets/images/pharma_career_growth_1798112897140.jpg';
 import {
   BRAND,
-  DOMAIN_COUNTS,
   PHARMA_DOMAINS,
-  PHARMA_INDIA_COUNT,
   PHARMA_JOBS,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   getLocationJobCount,
   type DomainName,
@@ -44,6 +43,7 @@ import {
 import { DOMAIN_COLOR_THEMES } from '../data/domainColors';
 
 interface HomePageProps {
+  jobs?: PharmaJob[];
   savedIds: Set<string>;
   appliedIds: Set<string>;
   onToggleSave: (jobId: string) => void;
@@ -174,14 +174,7 @@ const LOCATION_CARDS: Array<{
   },
 ];
 
-const FEATURED_LATEST_JOBS: PharmaJob[] = [
-  PHARMA_JOBS.find((j) => j.id === 'qa-01')!,
-  PHARMA_JOBS.find((j) => j.id === 'qc-02')!,
-  PHARMA_JOBS.find((j) => j.id === 'pm-02')!,
-  PHARMA_JOBS.find((j) => j.id === 'ra-02')!,
-  PHARMA_JOBS.find((j) => j.id === 'pv-01')!,
-  PHARMA_JOBS.find((j) => j.id === 'sm-02')!,
-].filter(Boolean);
+const FEATURED_LATEST_IDS = ['qa-01', 'qc-02', 'pm-02', 'ra-02', 'pv-01', 'sm-02'];
 
 const CAREER_GUIDE_CARDS: Array<{
   title: string;
@@ -246,6 +239,7 @@ const CAREER_GUIDE_CARDS: Array<{
 ];
 
 export function HomePage({
+  jobs,
   savedIds,
   appliedIds,
   onToggleSave,
@@ -264,6 +258,34 @@ export function HomePage({
   const [query, setQuery] = useState('');
   const [location, setLocation] = useState('All Locations');
   const [experience, setExperience] = useState('All Experience');
+
+  const sourceJobs = jobs && jobs.length > 0 ? jobs : PHARMA_JOBS;
+  const totalJobsCount = sourceJobs.length;
+  const domainCounts = sourceJobs.reduce<Record<DomainName, number>>((acc, job) => {
+    acc[job.domain] = (acc[job.domain] || 0) + 1;
+    return acc;
+  }, {} as Record<DomainName, number>);
+  const featuredLatestJobs = (() => {
+    const picked = FEATURED_LATEST_IDS.map((id) => sourceJobs.find((j) => j.id === id)).filter(
+      (j): j is PharmaJob => Boolean(j)
+    );
+    if (picked.length >= 6) return picked.slice(0, 6);
+    const seen = new Set(picked.map((j) => j.id));
+    for (const j of sourceJobs) {
+      if (!seen.has(j.id)) {
+        picked.push(j);
+        seen.add(j.id);
+      }
+      if (picked.length >= 6) break;
+    }
+    return picked;
+  })();
+  const topHubNames = ['Jaipur', 'Baddi', 'Hyderabad', 'Mumbai', 'Ahmedabad'];
+  const topHubsTotal = topHubNames.reduce(
+    (sum, name) => sum + getLocationJobCount(name, sourceJobs),
+    0
+  );
+  const otherCitiesTotal = Math.max(0, totalJobsCount - topHubsTotal);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -290,7 +312,7 @@ export function HomePage({
 
             <p className="mt-3.5 text-[15.5px] sm:text-[17px] leading-relaxed text-slate-600 max-w-2xl mx-auto">
               Browse{' '}
-              <span className="font-bold text-[#0F2A56] tabular-nums">{PHARMA_JOBS.length} live corporate openings</span>{' '}
+              <span className="font-bold text-[#0F2A56] tabular-nums">{totalJobsCount} live corporate openings</span>{' '}
               across {PHARMA_DOMAINS.length} core pharma &amp; nutraceutical departments.{' '}
               <span className="text-emerald-700 font-semibold">100% Free</span> for Job Seekers · No Login Needed to Apply.
             </p>
@@ -384,7 +406,7 @@ export function HomePage({
           <div className="mt-7 relative rounded-3xl overflow-hidden border-[5px] border-white shadow-[0_24px_60px_-20px_rgba(15,42,86,0.28)] bg-gradient-to-br from-sky-100 via-indigo-50 to-emerald-50 aspect-[16/9] sm:aspect-[16/7] lg:aspect-[21/8] group">
             <img
               src={heroPanoramaImg}
-              alt="Smiling diverse young Indian pharmaceutical professionals inside a sunlit futuristic glass atrium campus"
+              alt="Pharma jobs in India — QA QC production R&D and fresher pharmacy professionals at a modern pharmaceutical campus"
               referrerPolicy="no-referrer"
               className="photo-card-img w-full h-full object-cover object-center"
             />
@@ -396,7 +418,7 @@ export function HomePage({
               <div className="grid grid-cols-3 gap-4 sm:gap-9 max-w-2xl">
                 <div>
                   <div className="font-display font-extrabold text-xl sm:text-3xl leading-none tabular-nums">
-                    {PHARMA_JOBS.length}
+                    {totalJobsCount}
                   </div>
                   <div className="mt-1 text-[11px] sm:text-[13px] font-medium text-sky-100">
                     Live Corporate Jobs
@@ -446,7 +468,7 @@ export function HomePage({
                   Find Jobs - For Candidates
                 </h2>
                 <p className="mt-2 text-[14px] text-blue-50 leading-relaxed max-w-md">
-                  Explore all {PHARMA_JOBS.length} live corporate pharma openings across R&amp;D, QC, QA, Production, Regulatory, Clinical &amp; Sales. Apply instantly with your resume PDF.
+                  Explore all {totalJobsCount} live corporate pharma openings across R&amp;D, QC, QA, Production, Regulatory, Clinical &amp; Sales. Apply instantly with your resume PDF.
                 </p>
               </div>
               <span className="h-12 w-12 rounded-2xl bg-white/15 border border-white/20 inline-flex items-center justify-center shrink-0">
@@ -454,7 +476,7 @@ export function HomePage({
               </span>
             </div>
             <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-white group-hover:translate-x-1 transition-transform">
-              <span>Browse All {PHARMA_JOBS.length} Jobs</span>
+              <span>Browse All {totalJobsCount} Jobs</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </div>
           </button>
@@ -508,7 +530,7 @@ export function HomePage({
             onClick={onViewAllJobs}
             className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1D6FD8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>View all {PHARMA_JOBS.length} jobs</span>
+            <span>View all {totalJobsCount} jobs</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
@@ -517,7 +539,7 @@ export function HomePage({
           {PHARMA_DOMAINS.map((item) => {
             const theme = DOMAIN_COLOR_THEMES[item];
             const Icon = theme.icon;
-            const realCount = DOMAIN_COUNTS[item];
+            const realCount = domainCounts[item] || 0;
             const topAccent = DOMAIN_TOP_ACCENTS[item];
             return (
               <button
@@ -576,13 +598,13 @@ export function HomePage({
               onClick={onViewAllJobs}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1D6FD8] to-indigo-600 text-white text-[13px] font-semibold hover:brightness-105 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm shadow-indigo-200/70"
             >
-              <span>View All {PHARMA_JOBS.length} Jobs</span>
+              <span>View All {totalJobsCount} Jobs</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {FEATURED_LATEST_JOBS.map((job) => {
+            {featuredLatestJobs.map((job) => {
               const isSaved = savedIds.has(job.id);
               const isApplied = appliedIds.has(job.id);
               const theme = DOMAIN_COLOR_THEMES[job.domain];
@@ -637,7 +659,7 @@ export function HomePage({
                       </span>
                       <span className="inline-flex items-center gap-0.5 font-bold text-emerald-800">
                         <IndianRupee className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
-                        <span>{job.salary.replace(/^₹\s*/, '')}</span>
+                        <span>{formatSalaryDisplay(job.salary).replace(/^₹\s*/, '')}</span>
                       </span>
                     </div>
                   </div>
@@ -696,12 +718,16 @@ export function HomePage({
               Browse by Location
             </h2>
             <p className="mt-1.5 text-[15px] text-slate-600 mb-5 tabular-nums">
-              <span className="font-semibold text-[#0F2A56]">{PHARMA_INDIA_COUNT} total live pharma jobs</span> across India.
+              <span className="font-semibold text-[#0F2A56]">{totalJobsCount} total live pharma jobs</span> across India ({topHubsTotal} in top 5 hubs + {otherCitiesTotal} in other cities).
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
               {LOCATION_CARDS.map((loc) => {
-                const count = getLocationJobCount(loc.name);
+                const count = getLocationJobCount(loc.name, sourceJobs);
+                const cardSubtitle =
+                  loc.name === 'Pan India'
+                    ? `All ${totalJobsCount} Jobs in India`
+                    : loc.subtitle;
                 return (
                   <button
                     key={loc.name}
@@ -729,7 +755,7 @@ export function HomePage({
                     <div className="mt-2.5 font-display text-[16px] font-bold text-[#0F2A56]">
                       {loc.name}
                     </div>
-                    <div className="text-[12px] text-slate-600 mt-0.5">{loc.subtitle}</div>
+                    <div className="text-[12px] text-slate-600 mt-0.5">{cardSubtitle}</div>
                   </button>
                 );
               })}
@@ -739,7 +765,9 @@ export function HomePage({
           <div className="relative rounded-3xl overflow-hidden border-[5px] border-white shadow-[0_20px_50px_-18px_rgba(15,42,86,0.24)] bg-gradient-to-br from-sky-100 to-amber-50 aspect-[16/10] w-full group">
             <img
               src={indiaPanoramaImg}
-              alt="Panoramic golden-hour view of a futuristic green Indian pharmaceutical headquarters and R&D campus"
+              alt="Pharma jobs across India — Jaipur Baddi Hyderabad Mumbai Ahmedabad pharmaceutical R&D and manufacturing hub"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="photo-card-img w-full h-full object-cover"
             />
@@ -757,7 +785,7 @@ export function HomePage({
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[12px] font-semibold tabular-nums shrink-0">
-                {PHARMA_INDIA_COUNT} Live
+                {totalJobsCount} Live
               </span>
             </div>
           </div>
@@ -1001,7 +1029,9 @@ export function HomePage({
         <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-indigo-950/20 bg-gradient-to-br from-[#091834] via-[#133570] to-[#3B1D6E]">
           <img
             src={pharmaCareerGrowthImg}
-            alt="Pharmaceutical hiring team collaborating in a sunlit corporate office"
+            alt="Pharma employers hiring QA QC production and R&D talent in India through VCS Jobs"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-20 mix-blend-luminosity"
           />

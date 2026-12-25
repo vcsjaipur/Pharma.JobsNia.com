@@ -30,6 +30,7 @@ import {
   BRAND,
   PHARMA_DOMAINS,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   getCompanyDisplayLabel,
   type DomainName,
   type ExperienceBucket,
@@ -128,9 +129,9 @@ const EXPERIENCE_BUCKETS: ExperienceBucket[] = [
 
 const SALARY_BUCKETS: SalaryBucket[] = [
   'Up to ₹5 LPA',
-  '₹5 - ₹12 LPA',
-  '₹12 - ₹25 LPA',
-  '₹25 - ₹50 LPA',
+  '₹5 - 12 LPA',
+  '₹12 - 25 LPA',
+  '₹25 - 50 LPA',
   '₹50+ LPA',
 ];
 
@@ -692,7 +693,7 @@ export function CandidateToolsPage({
             </span>
             <span className="inline-flex items-center gap-0.5 font-bold text-emerald-800">
               <IndianRupee className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
-              {job.salary.replace(/^₹\s*/, '')}
+              {formatSalaryDisplay(job.salary).replace(/^₹\s*/, '')}
             </span>
           </div>
         </div>

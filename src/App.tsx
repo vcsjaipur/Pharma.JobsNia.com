@@ -79,6 +79,7 @@ import {
   PHARMA_JOBS,
   buildMailtoApplyUrl,
   buildWhatsAppApplyUrl,
+  formatSalaryDisplay,
   type DomainName,
   type PharmaJob,
 } from './data/jobs';
@@ -272,7 +273,22 @@ export default function App() {
     'overview' | 'career-finder' | 'blog' | 'interview-prep' | 'resume-services'
   >('overview');
   const [authMode, setAuthMode] = useState<AuthMode>('register');
-  const [filters, setFilters] = useState<JobFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<JobFilters>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const locParam = params.get('location');
+      const domParam = params.get('domain');
+      const qParam = params.get('q');
+      return {
+        ...DEFAULT_FILTERS,
+        ...(locParam ? { location: locParam } : {}),
+        ...(domParam ? { domain: domParam } : {}),
+        ...(qParam ? { query: qParam } : {}),
+      };
+    } catch {
+      return DEFAULT_FILTERS;
+    }
+  });
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set(readJson<string[]>(SAVED_STORAGE_KEY, [])));
   const [accounts, setAccounts] = useState<CandidateAccount[]>(() => {
     const list = readJson<CandidateAccount[]>(ACCOUNTS_STORAGE_KEY, []);
@@ -566,54 +582,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Inject Schema.org JobPosting structured data for all 50 verified pharma jobs
-  useEffect(() => {
-    const scriptId = 'vcs-jobpostings-schema';
-    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
-    if (!scriptEl) {
-      scriptEl = document.createElement('script');
-      scriptEl.id = scriptId;
-      scriptEl.type = 'application/ld+json';
-      document.head.appendChild(scriptEl);
-    }
-    const graph = PHARMA_JOBS.map((job) => ({
-      '@type': 'JobPosting',
-      title: job.title,
-      identifier: {
-        '@type': 'PropertyValue',
-        name: BRAND.name,
-        value: job.code,
-      },
-      description: `${job.summary} Domain: ${job.domain}. Experience: ${job.experience}. Salary: ${job.salary}. Qualification: ${job.education}. Apply through ${BRAND.websitePrimary}.`,
-      datePosted: '2026-12-20',
-      validThrough: '2027-06-30',
-      employmentType: job.jobType.includes('Part') ? 'PART_TIME' : 'FULL_TIME',
-      hiringOrganization: {
-        '@type': 'Organization',
-        name: `${job.companyType} (Verified By ${BRAND.name})`,
-        sameAs: [BRAND.websitePrimary],
-      },
-      jobLocation: {
-        '@type': 'Place',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: job.location,
-          addressCountry: 'IN',
-        },
-      },
-      applicantLocationRequirements: {
-        '@type': 'Country',
-        name: 'IN',
-      },
-      skills: job.skills.join(', '),
-      qualifications: job.education,
-      directApply: true,
-    }));
-    scriptEl.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    });
-  }, []);
+  // JobPosting Schema.org structured data & dynamic per-page SEO meta are injected below after livePublicJobs is computed.
 
   useEffect(() => {
     const onPop = () => {
@@ -1019,7 +988,7 @@ export default function App() {
         experienceBucket: (cj.experienceBucket || existing?.experienceBucket || '1-3 Years') as PharmaJob['experienceBucket'],
         isFresher: cj.isFresher ?? existing?.isFresher ?? false,
         salary: cj.salary,
-        salaryBucket: (cj.salaryBucket || existing?.salaryBucket || '₹5 - ₹12 LPA') as PharmaJob['salaryBucket'],
+        salaryBucket: (cj.salaryBucket || existing?.salaryBucket || '₹5 - 12 LPA') as PharmaJob['salaryBucket'],
         jobType: (cj.jobType || existing?.jobType || 'Full-Time · On-Site') as PharmaJob['jobType'],
         education: cj.education || existing?.education || 'B.Pharm / M.Pharm',
         educationGroup: (cj.educationGroup || existing?.educationGroup || 'B.Pharm') as PharmaJob['educationGroup'],
@@ -1042,6 +1011,216 @@ export default function App() {
     () => mergedAdminJobs.filter((j) => j.status === 'Active'),
     [mergedAdminJobs]
   );
+
+  // Inject Schema.org JobPosting structured data for every live verified pharma job
+  useEffect(() => {
+    const scriptId = 'vcs-jobpostings-schema';
+    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = scriptId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    const parseSalaryRangeInr = (raw: string): { minValue: number; maxValue: number } | null => {
+      const cleaned = formatSalaryDisplay(raw);
+      const nums = cleaned.match(/\d+(?:\.\d+)?/g);
+      if (!nums || nums.length === 0) return null;
+      const minLpa = parseFloat(nums[0]);
+      const maxLpa = nums.length > 1 ? parseFloat(nums[1]) : minLpa;
+      if (!Number.isFinite(minLpa) || !Number.isFinite(maxLpa)) return null;
+      return {
+        minValue: Math.round(minLpa * 100000),
+        maxValue: Math.round(Math.max(minLpa, maxLpa) * 100000),
+      };
+    };
+    const graph = livePublicJobs.map((job) => {
+      const displaySalary = formatSalaryDisplay(job.salary);
+      const salaryRange = parseSalaryRangeInr(displaySalary);
+      return {
+        '@type': 'JobPosting',
+        title: job.title,
+        identifier: {
+          '@type': 'PropertyValue',
+          name: 'VCS',
+          value: job.code,
+        },
+        description: `${job.summary} Department: ${job.domain}. Experience: ${job.experience}. Salary: ${displaySalary}. Qualification: ${job.education}. Free application with no login and direct WhatsApp apply via ${BRAND.websitePrimary}.`,
+        datePosted: '2026-12-20',
+        validThrough: '2027-06-30',
+        employmentType: job.jobType.includes('Part') ? 'PART_TIME' : 'FULL_TIME',
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: `${job.companyType} (Verified By VCS Pharma Jobs)`,
+          sameAs: [BRAND.websitePrimary],
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: job.location,
+            addressCountry: 'IN',
+          },
+        },
+        ...(salaryRange
+          ? {
+              baseSalary: {
+                '@type': 'MonetaryAmount',
+                currency: 'INR',
+                value: {
+                  '@type': 'QuantitativeValue',
+                  minValue: salaryRange.minValue,
+                  maxValue: salaryRange.maxValue,
+                  unitText: 'YEAR',
+                },
+              },
+            }
+          : {}),
+        applicantLocationRequirements: {
+          '@type': 'Country',
+          name: 'IN',
+        },
+        skills: job.skills.join(', '),
+        qualifications: job.education,
+        directApply: true,
+      };
+    });
+    scriptEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
+  }, [livePublicJobs]);
+
+  // Dynamic per-page, department, and city SEO title, meta description, canonical, Open Graph & Twitter tags
+  useEffect(() => {
+    const shortDomainName = (dom: string): string => {
+      if (dom === 'Quality Assurance') return 'QA';
+      if (dom === 'Quality Control') return 'QC';
+      if (dom === 'Research & Development (R&D)') return 'R&D';
+      if (dom === 'Production & Manufacturing') return 'Production';
+      if (dom === 'Pharmaceutical Sales & Marketing') return 'Pharma Sales & MR';
+      if (dom === 'Clinical Research & Operations') return 'Clinical Research';
+      if (dom === 'Plant Engineering & Maintenance') return 'Plant Engineering';
+      return dom;
+    };
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = content;
+    };
+
+    const totalCount = livePublicJobs.length;
+    let title = 'Pharma Jobs in India | QA QC Production R&D Jobs - VCS Jobs';
+    let description = `Find ${totalCount}+ free pharma jobs in India — QA QC jobs, production jobs & fresher pharma jobs. No login needed, direct WhatsApp apply on VCS Jobs.`;
+    let canonicalPath = '/';
+
+    if (activePage === 'industry') {
+      const ind = INDUSTRY_DOMAINS.find((d) => d.slug === activeIndustrySlug) ?? INDUSTRY_DOMAINS[0];
+      const short = shortDomainName(ind.domain);
+      const count = livePublicJobs.filter((j) => j.domain === ind.domain).length;
+      title = `${short} Jobs in India | ${ind.domain} - VCS Jobs`;
+      description = `Apply to ${count} verified ${short} pharma jobs in India. Free for job seekers, no login needed & direct WhatsApp apply on VCS Jobs.`.slice(0, 158);
+      canonicalPath = `/industries/${ind.slug}`;
+    } else if (activePage === 'jobs') {
+      const hasDomain = filters.domain !== 'All Domains';
+      const hasCity = filters.location !== 'All Locations' && filters.location !== 'Pan India';
+      if (hasDomain && hasCity) {
+        const short = shortDomainName(filters.domain);
+        title = `${short} Jobs in ${filters.location} | VCS Jobs`;
+        description = `Find latest ${short} pharma jobs in ${filters.location}. 100% free, no login required, direct WhatsApp apply on VCS Jobs.`.slice(0, 158);
+        canonicalPath = `/find-jobs?domain=${encodeURIComponent(filters.domain)}&location=${encodeURIComponent(filters.location)}`;
+      } else if (hasCity) {
+        title = `Pharma Jobs in ${filters.location} | QA QC Production - VCS Jobs`;
+        description = `Explore verified pharma jobs in ${filters.location} across QA, QC, Production, R&D & Freshers. Free, no login, WhatsApp apply on VCS Jobs.`.slice(0, 158);
+        canonicalPath = `/find-jobs?location=${encodeURIComponent(filters.location)}`;
+      } else if (hasDomain) {
+        const short = shortDomainName(filters.domain);
+        title = `${short} Jobs in India | ${filters.domain} - VCS Jobs`;
+        description = `Browse verified ${short} pharma jobs across India. Free for candidates, no login needed, direct WhatsApp apply on VCS Jobs.`.slice(0, 158);
+        canonicalPath = `/find-jobs?domain=${encodeURIComponent(filters.domain)}`;
+      } else if (filters.freshersOnly) {
+        title = 'Fresher Pharma Jobs in India | B.Pharm M.Pharm M.Sc - VCS Jobs';
+        description = 'Latest fresher pharma jobs in India for B.Pharm, M.Pharm, D.Pharm & M.Sc graduates. Free, no login, direct WhatsApp apply on VCS Jobs.';
+        canonicalPath = '/find-jobs';
+      } else {
+        title = `Browse ${totalCount} Pharma Jobs in India | QA QC Production - VCS Jobs`;
+        description = `Search ${totalCount} verified pharma jobs in India across QA, QC, Production, R&D & Nutraceuticals. Free, no login, WhatsApp apply on VCS Jobs.`.slice(0, 158);
+        canonicalPath = '/find-jobs';
+      }
+    } else if (activePage === 'fresher-jobs') {
+      title = 'Fresher Pharma Jobs in India | Entry-Level Openings - VCS Jobs';
+      description = 'Apply free to verified fresher pharma jobs in India for B.Pharm, M.Pharm & M.Sc graduates. No login needed, direct WhatsApp apply.';
+      canonicalPath = '/find-jobs/fresher-jobs';
+    } else if (activePage === 'walk-in-jobs') {
+      title = 'Walk-in Pharma Interviews & Drives in India | VCS Jobs';
+      description = 'Latest walk-in pharma interview drives in Jaipur, Baddi, Hyderabad, Mumbai & Ahmedabad. Free registration & WhatsApp apply on VCS Jobs.';
+      canonicalPath = '/find-jobs/walk-in-jobs';
+    } else if (activePage === 'wfh-jobs') {
+      title = 'Work From Home & Hybrid Pharma Jobs in India | VCS Jobs';
+      description = 'Find hybrid & work from home pharma jobs in Pharmacovigilance, Regulatory Affairs & Medical Affairs. Free, no login, WhatsApp apply.';
+      canonicalPath = '/find-jobs/work-from-home-jobs';
+    } else if (activePage === 'resume-builder') {
+      title = 'Free Pharma Resume Builder Online | ATS CV Maker - VCS Jobs';
+      description = 'Create an ATS-friendly pharmaceutical resume free online for QA, QC, Production & R&D jobs. Instant PDF download, no login needed.';
+      canonicalPath = '/resume-builder';
+    } else if (activePage === 'free-job-alerts') {
+      title = 'Free Pharma Job Alerts | WhatsApp & Email Alerts - VCS Jobs';
+      description = 'Set up free pharma job alerts by department and city. Receive QA, QC, Production & fresher pharma job updates without login.';
+      canonicalPath = '/free-job-alerts';
+    } else if (activePage === 'job-follow') {
+      title = 'Follow Pharma Departments & Cities | Job Follow - VCS Jobs';
+      description = 'Follow top pharma departments and Indian pharma hubs to track verified QA, QC, Production & R&D jobs in one free live feed.';
+      canonicalPath = '/job-follow';
+    } else if (activePage === 'job-suggest') {
+      title = 'Pharma Job Suggest | Matched Career Openings - VCS Jobs';
+      description = 'Get smart pharma job suggestions matched to your B.Pharm, M.Pharm or M.Sc skills and city. Free, no login, WhatsApp apply.';
+      canonicalPath = '/job-suggest';
+    } else if (activePage === 'resources') {
+      title = 'Pharma Career Guide, Interview Prep & ATS Resume Tips | VCS Jobs';
+      description = 'Practical pharma career guides, department interview questions, and ATS resume tips for Indian pharma professionals & freshers.';
+      canonicalPath = '/resources';
+    } else if (activePage === 'why-jobsnath') {
+      title = 'Why VCS Jobs | Trusted Pharma Recruitment Since 2012';
+      description = 'VCS (Vardhman Consultancy Services), founded by Vikas Jain in Vaishali Nagar Jaipur since 2012 — 100% free corporate pharma job portal.';
+      canonicalPath = '/why-vcs';
+    } else if (activePage === 'about') {
+      title = 'About VCS Pharma Jobs | Vardhman Consultancy Services Jaipur';
+      description = 'Founded in 2012 by Vikas Jain in Vaishali Nagar, Jaipur. Dedicated corporate pharma jobs portal across India — free for candidates.';
+      canonicalPath = '/about';
+    } else if (activePage === 'contact') {
+      title = 'Contact VCS Pharma Jobs | Vaishali Nagar, Jaipur';
+      description = 'Contact Vardhman Consultancy Services (VCS) in Vaishali Nagar, Jaipur for pharma jobs, WhatsApp apply support & employer hiring.';
+      canonicalPath = '/contact';
+    } else if (activePage === 'privacy-policy') {
+      title = 'Privacy Policy | VCS Pharma Jobs';
+      description = 'Read the privacy policy for VCS Pharma Jobs operated by Vardhman Consultancy Services, Jaipur.';
+      canonicalPath = '/privacy-policy';
+    } else if (activePage === 'terms-conditions') {
+      title = 'Terms & Conditions | VCS Pharma Jobs';
+      description = 'Terms and conditions for candidates and employers using VCS Pharma Jobs (Vardhman Consultancy Services).';
+      canonicalPath = '/terms-conditions';
+    } else if (activePage === 'disclaimer') {
+      title = 'Disclaimer | VCS Pharma Jobs';
+      description = 'Legal disclaimer for VCS Pharma Jobs — 100% free job portal for pharmaceutical job seekers in India.';
+      canonicalPath = '/disclaimer';
+    }
+
+    const fullCanonical = `${BRAND.websitePrimary}${canonicalPath}`;
+    document.title = title;
+    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', fullCanonical);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = fullCanonical;
+  }, [activePage, activeIndustrySlug, filters.domain, filters.location, filters.freshersOnly, livePublicJobs]);
 
   // Merge cloud + local candidate submissions & map existing portal applications so admin sees everything
   const mergedCandidateSubmissions = useMemo<CloudCandidateSubmission[]>(() => {
@@ -1222,7 +1401,7 @@ export default function App() {
           : '1-3 Years',
         isFresher: target.experience.toLowerCase().includes('fresher') || target.experience.startsWith('0'),
         salary: target.salary,
-        salaryBucket: '₹5 - ₹12 LPA',
+        salaryBucket: '₹5 - 12 LPA',
         jobType: (target.jobType === 'Full-Time · Hybrid' || target.jobType === 'Full-Time · Field Corporate'
           ? target.jobType
           : 'Full-Time · On-Site'),
@@ -1419,6 +1598,7 @@ export default function App() {
       <div className="flex-1">
         {activePage === 'home' && (
           <HomePage
+            jobs={livePublicJobs}
             savedIds={savedIds}
             appliedIds={appliedIds}
             onToggleSave={handleToggleSave}
@@ -1673,6 +1853,7 @@ export default function App() {
         {activePage === 'industry' && (
           <IndustryPage
             info={activeIndustry}
+            jobs={livePublicJobs}
             appliedIds={appliedIds}
             onSelectDomainSlug={(slug) => pushRoute('industry', slug)}
             onSelectJob={setSelectedJob}
@@ -1705,6 +1886,7 @@ export default function App() {
         {activePage === 'fresher-jobs' && (
           <JobSubsetPage
             mode="fresher"
+            jobs={livePublicJobs}
             appliedIds={appliedIds}
             onSelectJob={setSelectedJob}
             onApplyJob={handleApplyJob}
@@ -1715,6 +1897,7 @@ export default function App() {
         {activePage === 'walk-in-jobs' && (
           <JobSubsetPage
             mode="walkin"
+            jobs={livePublicJobs}
             appliedIds={appliedIds}
             onSelectJob={setSelectedJob}
             onApplyJob={handleApplyJob}
@@ -1725,6 +1908,7 @@ export default function App() {
         {activePage === 'wfh-jobs' && (
           <JobSubsetPage
             mode="wfh"
+            jobs={livePublicJobs}
             appliedIds={appliedIds}
             onSelectJob={setSelectedJob}
             onApplyJob={handleApplyJob}
