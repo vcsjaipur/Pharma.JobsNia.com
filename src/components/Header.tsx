@@ -127,28 +127,22 @@ export function Header({
   };
 
   return (
-    <div className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_6px_24px_-14px_rgba(15,42,86,0.14)]">
+    <div className="sticky top-0 z-40 bg-white border-b border-slate-200/70 shadow-[0_6px_24px_-14px_rgba(15,42,86,0.14)]">
       <div className="panorama-spectrum-line h-[3px] w-full" aria-hidden="true" />
       {/* Clean, uncluttered main header: Logo | Jobs | Departments | Career Guide | Employers | Login | Create Profile */}
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4 lg:gap-8">
-        {/* Single Unified Brand Logo */}
+      <header className="max-w-7xl mx-auto px-4 sm:px-6 h-[64px] md:h-[78px] flex items-center justify-between gap-4 lg:gap-8 bg-white">
+        {/* Official Brand Logo */}
         <button
           type="button"
           onClick={onNavigateHome}
-          className="inline-flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FD8] rounded-xl pr-1"
-          aria-label="VCS Pharma Jobs Home"
+          className="inline-flex items-center shrink-0 cursor-pointer bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FD8] rounded-lg"
+          aria-label="Vardhman Consultancy Services Home"
         >
-          <span className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1D6FD8] via-indigo-600 to-purple-600 text-white font-display font-extrabold text-[13px] tracking-wide inline-flex items-center justify-center shrink-0 shadow-md shadow-indigo-200/70">
-            {BRAND.shortLogo}
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display font-bold text-[17px] sm:text-[18px] tracking-tight text-[#0F2A56]">
-              {BRAND.name}
-            </span>
-            <span className="text-[10.5px] sm:text-[11px] font-medium text-slate-500">
-              {BRAND.brandSubtitle}
-            </span>
-          </span>
+          <img
+            src="/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg"
+            alt="Vardhman Consultancy Services — Connecting Talent with Opportunity"
+            className="h-12 md:h-16 w-auto object-contain block"
+          />
         </button>
 
         {/* Primary Desktop Navigation — Strictly clean & spacious */}

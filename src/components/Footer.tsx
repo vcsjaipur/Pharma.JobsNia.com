@@ -43,19 +43,14 @@ export function Footer({
             <button
               type="button"
               onClick={onNavigateHome}
-              className="inline-flex items-center gap-3 text-left cursor-pointer"
+              className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 cursor-pointer shadow-sm"
+              aria-label="Vardhman Consultancy Services Home"
             >
-              <span className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1D6FD8] via-cyan-500 to-purple-500 text-white font-display font-extrabold text-[13px] inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-950/40">
-                {BRAND.shortLogo}
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-display font-bold text-[19px] text-white">
-                  {BRAND.name}
-                </span>
-                <span className="text-[12px] text-blue-200">
-                  {BRAND.brandSubtitle}
-                </span>
-              </span>
+              <img
+                src="/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg"
+                alt="Vardhman Consultancy Services — Connecting Talent with Opportunity"
+                className="h-12 md:h-16 w-auto object-contain block"
+              />
             </button>
             <p className="text-[13px] font-medium text-emerald-300 pt-1">
               {BRAND.trustLine}
