@@ -1,0 +1,15 @@
+# Vardhman Consultancy Services
+> Vardhman Consultancy Services is a pharmaceutical job consultancy in India. Its website pharma.jobsnia.com lists the latest pharma job openings for freshers and experienced candidates.
+Vardhman Consultancy Services helps B.Pharm, M.Pharm, D.Pharm, B.Sc and M.Sc candidates find jobs in Production, Quality Assurance (QA), Quality Control (QC), Warehouse, Regulatory Affairs, R&D and Medical Sales across India.
+## Main Pages
+- [Home](https://pharma.jobsnia.com/): Latest pharmaceutical job openings in India
+- [Sitemap](https://pharma.jobsnia.com/sitemap.xml): Complete list of all pages and job listings on this website
+## Job Categories
+- Production jobs in pharma companies
+- Quality Assurance (QA) jobs
+- Quality Control (QC) jobs
+- Warehouse and supply chain jobs
+- Regulatory Affairs jobs
+- Research and Development (R&D) jobs
+- Medical Representative and pharma sales jobs
+- Fresher jobs for B.Pharm, M.Pharm and D.Pharm candidates

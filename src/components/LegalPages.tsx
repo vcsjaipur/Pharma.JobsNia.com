@@ -251,11 +251,12 @@ export function SitemapViewPage({
 
 export function RobotsViewPage({ onBackHome }: { onBackHome: () => void }) {
   const robotsContent = [
-    `# Robots.txt — ${BRAND.name}`,
-    `# Website: ${BRAND.websitePrimary}`,
+    `# Robots.txt for ${BRAND.legalName}`,
+    `# Website: ${BRAND.websitePrimary}/`,
     `# Email: ${BRAND.email}`,
     `# Call: ${BRAND.phone}`,
     `# Address: ${BRAND.address}`,
+    `# llms.txt: ${BRAND.websitePrimary}/llms.txt`,
     '',
     'User-agent: *',
     'Allow: /',

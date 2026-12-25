@@ -1,8 +1,9 @@
-# Robots.txt for VCS Pharma Jobs (Vardhman Consultancy Services)
+# Robots.txt for Vardhman Consultancy Services
 # Website: https://pharma.jobsnia.com/
 # Email: Info@vardhmanconsultancy.com
 # Call: 9462789111
 # Address: Vaishali Nagar, Jaipur, Rajasthan, India
+# llms.txt: https://pharma.jobsnia.com/llms.txt
 
 User-agent: *
 Allow: /

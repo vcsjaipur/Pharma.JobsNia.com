@@ -1,6 +1,10 @@
 import { BRAND, formatSalaryDisplay, getLocationJobCount, type PharmaJob } from './jobs';
 
 export const SITE_URL = 'https://pharma.jobsnia.com';
+export const SITE_BRAND_NAME = 'Vardhman Consultancy Services';
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+export const INDEXNOW_KEY = '9cb280d3f5ec406eafa9ffe5edc2fa9b';
+export const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 
 export interface CityHubInfo {
   name: string;
@@ -352,3 +356,59 @@ export function trackGaPageView(path: string, title: string): void {
     w.gtag('event', 'page_view', { page_path: path, page_title: title });
   }
 }
+
+/**
+ * Formats a concise Open Graph / Twitter description for an individual job page:
+ * company, location, qualification, and experience within 150 characters.
+ */
+export function buildJobSocialDescription(job: PharmaJob): string {
+  const cleanCompany = (job.companyType || SITE_BRAND_NAME).trim().replace(/\s+/g, ' ');
+  const cleanLocation = (job.location || 'India').trim().replace(/\s+/g, ' ');
+  const cleanQualification = (job.education || '').trim().replace(/\s+/g, ' ');
+  const cleanExperience = (job.experience || '').trim().replace(/\s+/g, ' ');
+
+  const parts = [
+    `${cleanCompany}, ${cleanLocation}`,
+    cleanQualification ? `Qualification: ${cleanQualification}` : '',
+    cleanExperience ? `Experience: ${cleanExperience}` : '',
+  ].filter(Boolean);
+
+  const text = `${parts.join('. ')}.`;
+  if (text.length <= 150) return text;
+  const sliced = text.slice(0, 147);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\s]+$/, '')}...`;
+}
+
+/**
+ * Notifies IndexNow whenever a job is published, updated, or deleted.
+ * Runs non-blocking so client-side network or CORS restrictions never interrupt the UI.
+ */
+export async function notifyIndexNow(urls: string[]): Promise<void> {
+  const urlList = Array.from(
+    new Set(
+      urls
+        .map((u) => u.trim())
+        .filter((u) => u.startsWith(SITE_URL))
+    )
+  );
+  if (urlList.length === 0) return;
+
+  try {
+    await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: JSON.stringify({
+        host: new URL(SITE_URL).hostname,
+        key: INDEXNOW_KEY,
+        keyLocation: INDEXNOW_KEY_LOCATION,
+        urlList,
+      }),
+    });
+  } catch {
+    // Non-blocking best-effort IndexNow notification
+  }
+}
+

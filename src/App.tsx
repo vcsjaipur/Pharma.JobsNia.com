@@ -84,14 +84,18 @@ import {
   type PharmaJob,
 } from './data/jobs';
 import {
+  OG_IMAGE_URL,
   PHARMA_SEO_FAQS,
+  SITE_BRAND_NAME,
   SITE_URL,
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildJobSocialDescription,
   buildSingleJobPostingSchema,
   getJobBySlug,
   getJobCanonicalPath,
   initGoogleAnalytics,
+  notifyIndexNow,
   trackGaPageView,
   type BreadcrumbItem,
 } from './data/seo';
@@ -1250,13 +1254,30 @@ export default function App() {
     }
 
     const fullCanonical = `${SITE_URL}${canonicalPath}`;
+    const isHomePage = !selectedJob && activePage === 'home';
+    const ogType = selectedJob ? 'article' : 'website';
+    const ogTitle = selectedJob
+      ? `${selectedJob.title} | ${SITE_BRAND_NAME}`
+      : isHomePage
+      ? `Pharma Jobs in India | ${SITE_BRAND_NAME}`
+      : title;
+    const ogDescription = selectedJob ? buildJobSocialDescription(selectedJob) : description;
+    const ogUrl = isHomePage ? `${SITE_URL}/` : fullCanonical;
+
     document.title = title;
     setMeta('meta[name="description"]', 'name', 'description', description);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
-    setMeta('meta[property="og:url"]', 'property', 'og:url', fullCanonical);
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_BRAND_NAME);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', ogTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', ogDescription);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', ogUrl);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', OG_IMAGE_URL);
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', ogTitle);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', ogDescription);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', OG_IMAGE_URL);
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = fullCanonical;
 
@@ -1316,6 +1337,7 @@ export default function App() {
   }, [localEmployerRequirements, cloudEmployerRequirements]);
 
   const handleSaveAdminJob = (job: AdminJobRecord) => {
+    const jobUrl = `${SITE_URL}${getJobCanonicalPath(job)}`;
     setDeletedJobIds((prev) => prev.filter((id) => id !== job.id));
     setAdminJobs((prev) => {
       const exists = prev.some((j) => j.id === job.id);
@@ -1326,9 +1348,12 @@ export default function App() {
         // Local state already updated
       });
     }
+    void notifyIndexNow([jobUrl, `${SITE_URL}/sitemap.xml`]);
   };
 
   const handleDeleteAdminJob = (jobId: string) => {
+    const existing = mergedAdminJobs.find((j) => j.id === jobId);
+    const deletedJobUrl = existing ? `${SITE_URL}${getJobCanonicalPath(existing)}` : null;
     setDeletedJobIds((prev) => (prev.includes(jobId) ? prev : [...prev, jobId]));
     setAdminJobs((prev) => prev.filter((j) => j.id !== jobId));
     setCloudJobs((prev) => prev.filter((j) => j.id !== jobId));
@@ -1337,6 +1362,9 @@ export default function App() {
         // Local state already updated
       });
     }
+    void notifyIndexNow(
+      deletedJobUrl ? [deletedJobUrl, `${SITE_URL}/sitemap.xml`] : [`${SITE_URL}/sitemap.xml`]
+    );
   };
 
   const handleUpdateAdminJobStatus = (
@@ -1353,6 +1381,7 @@ export default function App() {
       verified: verified !== undefined ? verified : current.verified,
       adminNote: adminNote !== undefined ? adminNote : current.adminNote,
     };
+    const jobUrl = `${SITE_URL}${getJobCanonicalPath(updated)}`;
     setAdminJobs((prev) => {
       const exists = prev.some((j) => j.id === jobId);
       return exists ? prev.map((j) => (j.id === jobId ? updated : j)) : [updated, ...prev];
@@ -1365,6 +1394,7 @@ export default function App() {
         saveJobToCloud(updated, firebaseUser).catch(() => {});
       }
     }
+    void notifyIndexNow([jobUrl, `${SITE_URL}/sitemap.xml`]);
   };
 
   const handleSubmitEmployerRequirement = (
