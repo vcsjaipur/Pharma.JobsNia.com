@@ -26,10 +26,9 @@ service cloud.firestore {
       return isVerifiedUser() && request.auth.uid == userId;
     }
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'cvforvcs@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isVerifiedUser()
+        && request.auth.token.email == 'cvforvcs@gmail.com'
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     // ---- Validation Blueprints ----
@@ -194,9 +193,7 @@ service cloud.firestore {
     }
 
     match /admins/{adminId} {
-      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
-      allow list: if false;
-      allow create, update, delete: if false;
+      allow read, write: if false;
     }
 
     match /jobs/{jobId} {

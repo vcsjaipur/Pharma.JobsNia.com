@@ -88,6 +88,7 @@ type AdminSection =
 
 interface AdminPanelProps {
   firebaseUser: FirebaseUser | null;
+  authReady?: boolean;
   isAuthorizedAdmin: boolean;
   authError: string | null;
   cloudConnected: boolean;
@@ -158,6 +159,7 @@ const APP_STATUS_OPTIONS: ApplicationStatus[] = [
 
 export function AdminPanel({
   firebaseUser,
+  authReady = true,
   isAuthorizedAdmin,
   authError,
   cloudConnected,
@@ -316,6 +318,22 @@ export function AdminPanel({
   };
 
   // External Google Sign-In Gate (strictly locked to authorized admin email)
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-[#F4F7FB] flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl border border-[#DCE4EE] shadow-sm px-8 py-7 text-center space-y-2">
+          <Lock className="h-6 w-6 text-[#1D6FD8] mx-auto" aria-hidden="true" />
+          <div className="text-[14px] font-semibold text-[#0F2A56]">
+            Verifying private admin session…
+          </div>
+          <div className="text-[12px] text-slate-500">
+            Authorized account: {ADMIN_EMAIL}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!isAuthorizedAdmin) {
     const signedInWrongAccount = Boolean(firebaseUser && !isAuthorizedAdmin);
     return (
@@ -378,10 +396,11 @@ export function AdminPanel({
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-[12px] text-slate-600 space-y-1">
-            <div className="font-semibold text-[#0F2A56]">Authorized Admin Account</div>
+            <div className="font-semibold text-[#0F2A56]">Authorized Admin Account Only</div>
             <div>
               Only verified Google sign-in for{' '}
-              <span className="font-semibold text-[#1D6FD8]">{ADMIN_EMAIL}</span> can unlock this console.
+              <span className="font-semibold text-[#1D6FD8]">{ADMIN_EMAIL}</span> can unlock{' '}
+              <span className="font-medium text-slate-800">pharma.jobsnia.com/admin</span>.
             </div>
           </div>
 

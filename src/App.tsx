@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import type { User as FirebaseUser } from 'firebase/auth';
 import {
+  ADMIN_EMAIL,
   deleteCandidateSubmissionInCloud,
   deleteEmployerRequirementInCloud,
   deleteJobFromCloud,
@@ -9,6 +10,7 @@ import {
   reviewCandidateSubmissionInCloud,
   reviewEmployerRequirementInCloud,
   saveJobToCloud,
+  signInAdminWithGoogleCloud,
   signInWithGoogleCloud,
   signOutGoogleCloud,
   subscribeAdminCandidateSubmissions,
@@ -404,6 +406,7 @@ export default function App() {
     readJson<EmployerPayment[]>(PAYMENTS_KEY, PAYMENTS_SEED)
   );
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  const [firebaseAuthReady, setFirebaseAuthReady] = useState(false);
   const [cloudNotice, setCloudNotice] = useState<string | null>(null);
   const isAuthorizedAdmin = isAuthorizedAdminUser(firebaseUser);
 
@@ -456,7 +459,10 @@ export default function App() {
 
   useEffect(() => {
     void testConnection();
-    const unsub = subscribeFirebaseAuth(setFirebaseUser);
+    const unsub = subscribeFirebaseAuth((user) => {
+      setFirebaseUser(user);
+      setFirebaseAuthReady(true);
+    });
     return () => unsub();
   }, []);
 
@@ -1284,6 +1290,22 @@ export default function App() {
     // BreadcrumbList JSON-LD on every non-admin/non-dashboard page
     const isPrivatePage =
       activePage === 'admin' || activePage === 'seeker-dashboard' || activePage === 'employer-dashboard';
+    setMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      isPrivatePage ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+    );
+    if (activePage === 'admin') {
+      document.title = `Private Admin Console | ${SITE_BRAND_NAME}`;
+      setMeta(
+        'meta[name="description"]',
+        'name',
+        'description',
+        `Private administrator console for ${SITE_BRAND_NAME}. Authorized Google sign-in required.`
+      );
+      if (canonical) canonical.href = `${SITE_URL}/admin`;
+    }
     setJsonLd('vcs-breadcrumb-schema', isPrivatePage ? null : buildBreadcrumbSchema(breadcrumbs));
 
     // FAQPage JSON-LD only on the Homepage where FAQs are visibly displayed
@@ -1514,17 +1536,26 @@ export default function App() {
     return (
       <AdminPanel
         firebaseUser={firebaseUser}
+        authReady={firebaseAuthReady}
         isAuthorizedAdmin={isAuthorizedAdmin}
         authError={adminAuthError}
         cloudConnected={adminCloudConnected}
         onGoogleAdminSignIn={() => {
           setAdminAuthError(null);
-          signInWithGoogleCloud().catch((err) => {
-            const msg = err instanceof Error ? err.message : 'Unable to sign in.';
-            if (!msg.includes('popup-closed-by-user')) {
-              setAdminAuthError('Google sign-in popup was blocked or cancelled. Please allow popups and try again.');
-            }
-          });
+          signInAdminWithGoogleCloud()
+            .then(({ user, authorized }) => {
+              if (!authorized) {
+                setAdminAuthError(
+                  `Access denied for ${user.email || 'this account'}. Only verified Google sign-in for ${ADMIN_EMAIL} is allowed.`
+                );
+              }
+            })
+            .catch((err) => {
+              const msg = err instanceof Error ? err.message : 'Unable to sign in.';
+              if (!msg.includes('popup-closed-by-user')) {
+                setAdminAuthError('Google sign-in popup was blocked or cancelled. Please allow popups and try again.');
+              }
+            });
         }}
         onLogout={() => {
           setAdminAuthError(null);

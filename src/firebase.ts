@@ -30,6 +30,11 @@ export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+const adminGoogleProvider = new GoogleAuthProvider();
+adminGoogleProvider.setCustomParameters({
+  prompt: 'select_account',
+  login_hint: 'cvforvcs@gmail.com',
+});
 
 export enum OperationType {
   CREATE = 'create',
@@ -290,12 +295,20 @@ function sanitizeDocId(raw: string): string {
 }
 
 export function isAuthorizedAdminUser(user: User | null): boolean {
-  return Boolean(
-    user &&
-      user.emailVerified &&
-      user.email &&
-      user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-  );
+  if (!user || !user.emailVerified || !user.email) return false;
+  const emailMatches = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  const hasGoogleProvider = user.providerData.some((p) => p.providerId === 'google.com');
+  return emailMatches && hasGoogleProvider;
+}
+
+export async function signInAdminWithGoogleCloud(): Promise<{ user: User; authorized: boolean }> {
+  const result = await signInWithPopup(auth, adminGoogleProvider);
+  const user = result.user;
+  const authorized = isAuthorizedAdminUser(user);
+  if (!authorized) {
+    await signOut(auth);
+  }
+  return { user, authorized };
 }
 
 export async function submitCandidateToCloud(

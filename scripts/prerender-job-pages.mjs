@@ -152,4 +152,27 @@ for (const job of jobs) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-console.log(`Prerendered ${jobs.length} static job preview pages in dist/jobs/<slug>/index.html`);
+// Emit private, non-indexable HTML shell for /admin
+let adminHtml = baseHtml;
+const adminTitle = `Private Admin Console | ${BRAND_NAME}`;
+const adminDesc = `Private administrator console for ${BRAND_NAME}. Restricted to authorized Google account only.`;
+adminHtml = adminHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escAttr(adminTitle)}</title>`);
+adminHtml = adminHtml.replace(
+  /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
+  `<link rel="canonical" href="${SITE}/admin" />`
+);
+adminHtml = replaceMetaTag(adminHtml, 'name', 'robots', 'noindex, nofollow');
+adminHtml = replaceMetaTag(adminHtml, 'name', 'googlebot', 'noindex, nofollow');
+adminHtml = replaceMetaTag(adminHtml, 'name', 'description', adminDesc);
+adminHtml = replaceMetaTag(adminHtml, 'property', 'og:title', adminTitle);
+adminHtml = replaceMetaTag(adminHtml, 'property', 'og:description', adminDesc);
+adminHtml = replaceMetaTag(adminHtml, 'property', 'og:url', `${SITE}/admin`);
+adminHtml = replaceMetaTag(adminHtml, 'name', 'twitter:title', adminTitle);
+adminHtml = replaceMetaTag(adminHtml, 'name', 'twitter:description', adminDesc);
+const adminOutDir = path.join(DIST, 'admin');
+fs.mkdirSync(adminOutDir, { recursive: true });
+fs.writeFileSync(path.join(adminOutDir, 'index.html'), adminHtml, 'utf8');
+
+console.log(
+  `Prerendered ${jobs.length} static job preview pages in dist/jobs/<slug>/index.html and private dist/admin/index.html`
+);

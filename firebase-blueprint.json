@@ -177,7 +177,7 @@
     },
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/AdminRecord" },
-      "description": "Trusted admin lookup table; read by owner/admin only, client writes blocked."
+      "description": "Legacy collection disabled for all client reads and writes; admin access is strictly locked to verified Google sign-in for cvforvcs@gmail.com."
     },
     "/jobs/{jobId}": {
       "schema": { "$ref": "#/entities/VerifiedJob" },
