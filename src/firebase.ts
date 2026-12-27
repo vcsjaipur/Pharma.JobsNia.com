@@ -33,7 +33,6 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 const adminGoogleProvider = new GoogleAuthProvider();
 adminGoogleProvider.setCustomParameters({
   prompt: 'select_account',
-  login_hint: 'cvforvcs@gmail.com',
 });
 
 export enum OperationType {

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import type { User as FirebaseUser } from 'firebase/auth';
 import {
-  ADMIN_EMAIL,
   deleteCandidateSubmissionInCloud,
   deleteEmployerRequirementInCloud,
   deleteJobFromCloud,
@@ -1546,7 +1545,7 @@ export default function App() {
             .then(({ user, authorized }) => {
               if (!authorized) {
                 setAdminAuthError(
-                  `Access denied for ${user.email || 'this account'}. Only verified Google sign-in for ${ADMIN_EMAIL} is allowed.`
+                  `Access denied for ${user.email || 'this account'}. This account is not authorized for admin access.`
                 );
               }
             })

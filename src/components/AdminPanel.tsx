@@ -326,9 +326,6 @@ export function AdminPanel({
           <div className="text-[14px] font-semibold text-[#0F2A56]">
             Verifying private admin session…
           </div>
-          <div className="text-[12px] text-slate-500">
-            Authorized account: {ADMIN_EMAIL}
-          </div>
         </div>
       </div>
     );
@@ -360,7 +357,7 @@ export function AdminPanel({
               <div className="space-y-1">
                 <div className="font-semibold">Access Restricted</div>
                 <div>
-                  Signed in as <strong>{firebaseUser?.email}</strong>, which is not authorized for Admin access. Please sign in with <strong>{ADMIN_EMAIL}</strong>.
+                  Signed in as <strong>{firebaseUser?.email}</strong>, which is not authorized for Admin access. Please sign in with the authorized Administrator Google account.
                 </div>
               </div>
             </div>
@@ -396,11 +393,9 @@ export function AdminPanel({
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-[12px] text-slate-600 space-y-1">
-            <div className="font-semibold text-[#0F2A56]">Authorized Admin Account Only</div>
+            <div className="font-semibold text-[#0F2A56]">Authorized Admin Access Only</div>
             <div>
-              Only verified Google sign-in for{' '}
-              <span className="font-semibold text-[#1D6FD8]">{ADMIN_EMAIL}</span> can unlock{' '}
-              <span className="font-medium text-slate-800">pharma.jobsnia.com/admin</span>.
+              Only the verified Administrator Google account can unlock this private console.
             </div>
           </div>
 
