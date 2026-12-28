@@ -350,7 +350,7 @@ export function buildSingleJobPostingSchema(job: PharmaJob, datePosted = '2026-1
       '@type': 'Organization',
       name: `${job.companyType} (Verified via ${BRAND.name})`,
       sameAs: SITE_URL,
-      logo: `${SITE_URL}/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg`,
+      logo: `${SITE_URL}/assets/aistudio/pharma-jobsnia-header-logo.jpg`,
     },
     jobLocation: {
       '@type': 'Place',

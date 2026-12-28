@@ -256,7 +256,7 @@ for (const job of jobs) {
       '@type': 'Organization',
       name: `${job.companyType} (via ${BRAND_NAME})`,
       sameAs: SITE,
-      logo: `${SITE}/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg`,
+      logo: `${SITE}/assets/aistudio/pharma-jobsnia-header-logo.jpg`,
     },
     jobLocation: {
       '@type': 'Place',

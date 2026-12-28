@@ -136,11 +136,11 @@ export function Header({
           type="button"
           onClick={onNavigateHome}
           className="inline-flex items-center shrink-0 cursor-pointer bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FD8] rounded-lg py-1"
-          aria-label="Vardhman Consultancy Services Home"
+          aria-label="Pharma.Jobsnia.com by Vardhman Consultancy Services Home"
         >
           <img
-            src="/assets/aistudio/Vardhman_consultancy_services_logo__481c3677.jpg"
-            alt="VCS Pharma Jobs — Vardhman Consultancy Services logo for pharma jobs in India"
+            src="/assets/aistudio/pharma-jobsnia-header-logo.jpg"
+            alt="Pharma.Jobsnia.com — India's Pharma Talent Platform by Vardhman Consultancy Services"
             className="h-[64px] md:h-[84px] w-auto object-contain block"
           />
         </button>
