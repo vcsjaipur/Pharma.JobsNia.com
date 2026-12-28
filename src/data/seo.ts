@@ -107,15 +107,152 @@ export const INDIA_PHARMA_CITY_HUBS: CityHubInfo[] = [
       'Explore pharma jobs in Visakhapatnam (Vizag Pharma City) across API manufacturing, QC chemistry, QA compliance, and plant operations.',
     highlights: ['API Manufacturing', 'QC & Analytical', 'Regulatory Compliance'],
   },
+  {
+    name: 'Chennai',
+    slug: 'chennai',
+    state: 'Tamil Nadu',
+    description:
+      'Apply to pharma & nutraceuticals jobs in Chennai including Key Account Manager (KAM), hospital sales, and institutional nutrition roles.',
+    highlights: ['KAM Nutraceuticals', 'Hospital Chains', 'Institutional Sales'],
+  },
+  {
+    name: 'Jodhpur',
+    slug: 'jodhpur',
+    state: 'Rajasthan',
+    description:
+      'Find Medical Representative (MR), ABM, and pharma sales jobs at Jodhpur HQ covering Western Rajasthan & Marwar territories.',
+    highlights: ['MR Jodhpur HQ', 'Cardiac & Diabetic', 'ABM Leadership'],
+  },
+  {
+    name: 'Kota',
+    slug: 'kota',
+    state: 'Rajasthan',
+    description:
+      'Browse pharma MR, Territory Business Manager, ABM, and Nutraceuticals KAM jobs at Kota HQ covering the Hadoti belt.',
+    highlights: ['MR Kota HQ', 'KAM Nutraceuticals', 'ABM Hadoti Belt'],
+  },
+  {
+    name: 'Ajmer',
+    slug: 'ajmer',
+    state: 'Rajasthan',
+    description:
+      'Explore Medical Representative (MR) and Nutraceuticals Key Account Manager (KAM) jobs at Ajmer HQ, Kishangarh & Beawar.',
+    highlights: ['MR Ajmer HQ', 'Gynecology Care', 'KAM Nutraceuticals'],
+  },
+  {
+    name: 'Udaipur',
+    slug: 'udaipur',
+    state: 'Rajasthan',
+    description:
+      'Search Medical Representative (MR), Pediatrics, and Nutraceuticals KAM jobs at Udaipur HQ covering the Mewar region.',
+    highlights: ['MR Udaipur HQ', 'KAM Nutraceuticals', 'Mewar Ex-Stations'],
+  },
+  {
+    name: 'Bikaner',
+    slug: 'bikaner',
+    state: 'Rajasthan',
+    description:
+      'Apply to Medical Representative (MR) and pharma sales jobs at Bikaner HQ covering PBM Hospital belt and nearby districts.',
+    highlights: ['MR Bikaner HQ', 'Internal Medicine', 'Fresher Welcome'],
+  },
+  {
+    name: 'Alwar',
+    slug: 'alwar',
+    state: 'Rajasthan',
+    description:
+      'Find Medical Representative (MR) and ortho/nutraceutical sales jobs at Alwar HQ covering Bhiwadi, Behror & Neemrana corridor.',
+    highlights: ['MR Alwar HQ', 'Bhiwadi & Neemrana', 'Ortho & Nutra'],
+  },
+  {
+    name: 'Bhilwara',
+    slug: 'bhilwara',
+    state: 'Rajasthan',
+    description:
+      'Browse Medical Representative (MR) and acute-care pharma sales jobs at Bhilwara HQ for freshers and experienced candidates.',
+    highlights: ['MR Bhilwara HQ', 'General Medicine', 'Fresher Welcome'],
+  },
+  {
+    name: 'Sikar',
+    slug: 'sikar',
+    state: 'Rajasthan',
+    description:
+      'Explore cardiac, neuro, and specialty Medical Representative (MR) jobs at Sikar HQ across the Shekhawati region.',
+    highlights: ['MR Sikar HQ', 'Cardiac & Neuro', 'Shekhawati Belt'],
+  },
+  {
+    name: 'Sri Ganganagar',
+    slug: 'sri-ganganagar',
+    state: 'Rajasthan',
+    description:
+      'Apply to Medical Representative (MR) pharma jobs at Sri Ganganagar HQ covering gastro, derma, and primary care.',
+    highlights: ['Sri Ganganagar HQ', 'Derma & Gastro', 'Fresher Welcome'],
+  },
+  {
+    name: 'Pali',
+    slug: 'pali',
+    state: 'Rajasthan',
+    description:
+      'Find Medical Representative (MR) jobs at Pali HQ covering Sirohi, Jalore & Abu Road territories.',
+    highlights: ['Pali & Sirohi HQ', 'Pediatrics Care', 'Field Sales'],
+  },
+  {
+    name: 'Bharatpur',
+    slug: 'bharatpur',
+    state: 'Rajasthan',
+    description:
+      'Browse Medical Representative (MR) openings at Bharatpur HQ covering Dholpur, Karauli & Deeg patch.',
+    highlights: ['Bharatpur HQ', 'Acute & Respiratory', 'Dholpur Patch'],
+  },
+  {
+    name: 'Chittorgarh',
+    slug: 'chittorgarh',
+    state: 'Rajasthan',
+    description:
+      'Search Medical Representative (MR) pharma jobs at Chittorgarh HQ covering Nimbahera & Pratapgarh patch.',
+    highlights: ['Chittorgarh HQ', 'Ortho & Gyne', 'Mewar Region'],
+  },
+  {
+    name: 'Jhunjhunu',
+    slug: 'jhunjhunu',
+    state: 'Rajasthan',
+    description:
+      'Find Medical Representative (MR) jobs at Jhunjhunu HQ covering Chirawa, Nawalgarh, Pilani & Churu patch.',
+    highlights: ['Jhunjhunu HQ', 'Churu Patch', 'Primary Care'],
+  },
+  {
+    name: 'Hanumangarh',
+    slug: 'hanumangarh',
+    state: 'Rajasthan',
+    description:
+      'Apply to Medical Representative (MR) openings at Hanumangarh HQ covering Nohar, Bhadra & Pilibanga markets.',
+    highlights: ['Hanumangarh HQ', 'Gastro & Acute', 'Fresher Welcome'],
+  },
+  {
+    name: 'Barmer',
+    slug: 'barmer',
+    state: 'Rajasthan',
+    description:
+      'Explore Medical Representative (MR) jobs at Barmer HQ covering Balotra & Jaisalmer Western Rajasthan clinics.',
+    highlights: ['Barmer HQ', 'Jaisalmer Patch', 'ENT & Acute Care'],
+  },
 ];
 
 export const UPCOMING_PHARMA_CORRIDORS: Array<{ name: string; nearbyHub: string }> = [
   { name: 'Chandigarh', nearbyHub: 'Baddi' },
   { name: 'Mohali', nearbyHub: 'Baddi' },
-  { name: 'Neemrana', nearbyHub: 'Jaipur' },
-  { name: 'Bhiwadi', nearbyHub: 'Delhi NCR' },
-  { name: 'Chennai', nearbyHub: 'Hyderabad' },
+  { name: 'Neemrana', nearbyHub: 'Alwar' },
+  { name: 'Bhiwadi', nearbyHub: 'Alwar' },
 ];
+
+export function getCityHubBySlug(slug: string): CityHubInfo | null {
+  const clean = slug.trim().toLowerCase();
+  return INDIA_PHARMA_CITY_HUBS.find((h) => h.slug === clean) ?? null;
+}
+
+export function getCityHubByName(name: string): CityHubInfo | null {
+  const clean = name.trim().toLowerCase();
+  return INDIA_PHARMA_CITY_HUBS.find((h) => h.name.toLowerCase() === clean) ?? null;
+}
 
 export function slugifyText(input: string): string {
   return input

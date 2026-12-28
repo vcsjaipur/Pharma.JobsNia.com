@@ -93,6 +93,8 @@ import {
   buildFaqSchema,
   buildJobSocialDescription,
   buildSingleJobPostingSchema,
+  getCityHubByName,
+  getCityHubBySlug,
   getJobBySlug,
   getJobCanonicalPath,
   initGoogleAnalytics,
@@ -240,11 +242,19 @@ function resolveRouteFromPath(pathname: string): {
   page: ActivePage;
   industrySlug?: string;
   jobSlug?: string;
+  cityName?: string;
 } {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean.startsWith('/jobs/')) {
     const jobSlug = clean.replace('/jobs/', '');
     return { page: 'jobs', jobSlug };
+  }
+  if (clean.startsWith('/pharma-jobs-in-')) {
+    const citySlug = clean.replace('/pharma-jobs-in-', '');
+    const hub = getCityHubBySlug(citySlug);
+    if (hub) {
+      return { page: 'jobs', cityName: hub.name };
+    }
   }
   if (clean.startsWith('/industries/')) {
     const slug = clean.replace('/industries/', '');
@@ -280,6 +290,7 @@ function resolveRouteFromLocation(): {
   page: ActivePage;
   industrySlug?: string;
   jobSlug?: string;
+  cityName?: string;
 } {
   const hash = window.location.hash.replace(/^#/, '').replace(/\/+$/, '');
   if (hash === '/admin' || hash === 'admin') return { page: 'admin' };
@@ -304,12 +315,16 @@ export default function App() {
       const qParam = params.get('q');
       return {
         ...DEFAULT_FILTERS,
+        ...(initialRoute.cityName ? { location: initialRoute.cityName } : {}),
         ...(locParam ? { location: locParam } : {}),
         ...(domParam ? { domain: domParam } : {}),
         ...(qParam ? { query: qParam } : {}),
       };
     } catch {
-      return DEFAULT_FILTERS;
+      return {
+        ...DEFAULT_FILTERS,
+        ...(initialRoute.cityName ? { location: initialRoute.cityName } : {}),
+      };
     }
   });
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set(readJson<string[]>(SAVED_STORAGE_KEY, [])));
@@ -1151,9 +1166,12 @@ export default function App() {
           { name: `${filters.domain} in ${filters.location}`, url: canonicalPath },
         ];
       } else if (hasCity) {
-        title = `Pharma Jobs in ${filters.location} | QA QC Production - VCS Pharma Jobs`;
-        description = `Explore verified pharma jobs in ${filters.location} across QA, QC, Production, R&D & Freshers. Free, no login, WhatsApp apply on VCS Pharma Jobs.`.slice(0, 158);
-        canonicalPath = `/find-jobs?location=${encodeURIComponent(filters.location)}`;
+        const cityHub = getCityHubByName(filters.location);
+        title = `Pharma Jobs in ${filters.location} | MR QA QC Sales KAM - VCS Pharma Jobs`;
+        description = `Explore verified pharma jobs in ${filters.location} across Medical Representative (MR), Sales, PMT, KAM, QA, QC & Production. Free, no login, WhatsApp apply.`.slice(0, 158);
+        canonicalPath = cityHub
+          ? `/pharma-jobs-in-${cityHub.slug}`
+          : `/find-jobs?location=${encodeURIComponent(filters.location)}`;
         breadcrumbs = [
           { name: 'Home', url: '/' },
           { name: 'Pharma Jobs', url: '/find-jobs' },
